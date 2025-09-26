@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Maisha Magavha 20 August 2025
+# University of Cape Town
 # GUI.py - Enhanced STM32 AI Assistant with automated workflow
 import os, sys, json, traceback
 from datetime import datetime
