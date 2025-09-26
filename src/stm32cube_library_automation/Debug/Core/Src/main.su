@@ -1,0 +1,10 @@
+../Core/Src/main.c:74:6:SystemClock_Config	80	static
+../Core/Src/main.c:112:13:gpio_init	32	static
+../Core/Src/main.c:131:6:delay_timer_init	16	static
+../Core/Src/main.c:153:6:delay_us	24	static
+../Core/Src/main.c:192:6:test_delay_1us	8	static
+../Core/Src/main.c:203:6:test_delay_10us	8	static
+../Core/Src/main.c:214:6:test_delay_100us	8	static
+../Core/Src/main.c:225:6:test_delay_1ms	8	static
+../Core/Src/main.c:236:6:Error_Handler	8	static
+../Core/Src/main.c:251:5:main	8	static
