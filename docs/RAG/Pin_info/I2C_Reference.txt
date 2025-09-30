@@ -1,0 +1,598 @@
+# I2C - Inter-Integrated Circuit
+## STM32F051C6 I2C Reference
+
+---
+
+## Available I2C Peripherals
+
+### I2C1 (Already Initialized in .ioc):
+**Primary pins:**
+- **SCL**: PB8
+- **SDA**: PB9
+
+**Alternative pins:**
+- **SCL**: PB6
+- **SDA**: PB7
+- **SMBA**: PB5 (Alert/SMBus)
+
+---
+
+## YOUR CURRENT CONFIGURATION
+
+### I2C1 (Already Initialized):
+- **PB8**: I2C1_SCL ✅
+- **PB9**: I2C1_SDA ✅
+- **Status**: Ready to use immediately
+
+---
+
+## INITIALIZATION (If Not Already Initialized)
+
+### Initialize I2C1 Manually:
+```c
+I2C_HandleTypeDef hi2c1;
+
+void MX_I2C1_Init(void) {
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+    
+    // Enable clocks
+    __HAL_RCC_I2C1_CLK_ENABLE();
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+    
+    // Configure I2C pins (PB8=SCL, PB9=SDA)
+    GPIO_InitStruct.Pin = GPIO_PIN_8 | GPIO_PIN_9;
+    GPIO_InitStruct.Mode = GPIO_MODE_AF_OD;  // Open-drain for I2C
+    GPIO_InitStruct.Pull = GPIO_PULLUP;      // Enable pull-ups
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
+    GPIO_InitStruct.Alternate = GPIO_AF1_I2C1;
+    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+    
+    // Configure I2C parameters
+    hi2c1.Instance = I2C1;
+    hi2c1.Init.Timing = 0x2000090E;  // 100kHz at 48MHz system clock
+    hi2c1.Init.OwnAddress1 = 0;
+    hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
+    hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
+    hi2c1.Init.OwnAddress2 = 0;
+    hi2c1.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
+    hi2c1.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
+    hi2c1.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
+    
+    if (HAL_I2C_Init(&hi2c1) != HAL_OK) {
+        Error_Handler();
+    }
+    
+    // Configure analog filter
+    HAL_I2CEx_ConfigAnalogFilter(&hi2c1, I2C_ANALOGFILTER_ENABLE);
+    
+    // Configure digital filter
+    HAL_I2CEx_ConfigDigitalFilter(&hi2c1, 0);
+}
+```
+
+### I2C Timing Values (for 48MHz system clock):
+
+```c
+// Standard Mode (100 kHz)
+#define I2C_TIMING_100KHZ  0x2000090E
+
+// Fast Mode (400 kHz)
+#define I2C_TIMING_400KHZ  0x00506682
+
+// To use:
+hi2c1.Init.Timing = I2C_TIMING_100KHZ;  // or I2C_TIMING_400KHZ
+```
+
+---
+
+## USAGE (For Already Initialized I2C)
+
+### Basic Write/Read Functions:
+
+```c
+// Write single byte to device
+HAL_StatusTypeDef I2C_WriteByte(I2C_HandleTypeDef* hi2c, uint8_t dev_addr, uint8_t reg, uint8_t data) {
+    uint8_t buffer[2] = {reg, data};
+    return HAL_I2C_Master_Transmit(hi2c, dev_addr << 1, buffer, 2, HAL_MAX_DELAY);
+}
+
+// Read single byte from device
+HAL_StatusTypeDef I2C_ReadByte(I2C_HandleTypeDef* hi2c, uint8_t dev_addr, uint8_t reg, uint8_t* data) {
+    HAL_StatusTypeDef status;
+    
+    // Send register address
+    status = HAL_I2C_Master_Transmit(hi2c, dev_addr << 1, &reg, 1, HAL_MAX_DELAY);
+    if (status != HAL_OK) return status;
+    
+    // Read data
+    return HAL_I2C_Master_Receive(hi2c, dev_addr << 1, data, 1, HAL_MAX_DELAY);
+}
+
+// Write multiple bytes
+HAL_StatusTypeDef I2C_WriteBuffer(I2C_HandleTypeDef* hi2c, uint8_t dev_addr, uint8_t reg, uint8_t* data, uint16_t size) {
+    uint8_t buffer[size + 1];
+    buffer[0] = reg;
+    memcpy(&buffer[1], data, size);
+    
+    return HAL_I2C_Master_Transmit(hi2c, dev_addr << 1, buffer, size + 1, HAL_MAX_DELAY);
+}
+
+// Read multiple bytes
+HAL_StatusTypeDef I2C_ReadBuffer(I2C_HandleTypeDef* hi2c, uint8_t dev_addr, uint8_t reg, uint8_t* buffer, uint16_t size) {
+    HAL_StatusTypeDef status;
+    
+    // Send register address
+    status = HAL_I2C_Master_Transmit(hi2c, dev_addr << 1, &reg, 1, HAL_MAX_DELAY);
+    if (status != HAL_OK) return status;
+    
+    // Read data
+    return HAL_I2C_Master_Receive(hi2c, dev_addr << 1, buffer, size, HAL_MAX_DELAY);
+}
+```
+
+### Using HAL Memory Functions (Simpler):
+
+```c
+// Write to register (using Mem functions)
+HAL_StatusTypeDef I2C_WriteReg(I2C_HandleTypeDef* hi2c, uint8_t dev_addr, uint8_t reg, uint8_t data) {
+    return HAL_I2C_Mem_Write(hi2c, dev_addr << 1, reg, I2C_MEMADD_SIZE_8BIT, &data, 1, HAL_MAX_DELAY);
+}
+
+// Read from register
+HAL_StatusTypeDef I2C_ReadReg(I2C_HandleTypeDef* hi2c, uint8_t dev_addr, uint8_t reg, uint8_t* data) {
+    return HAL_I2C_Mem_Read(hi2c, dev_addr << 1, reg, I2C_MEMADD_SIZE_8BIT, data, 1, HAL_MAX_DELAY);
+}
+
+// Read multiple registers
+HAL_StatusTypeDef I2C_ReadMultipleRegs(I2C_HandleTypeDef* hi2c, uint8_t dev_addr, uint8_t reg, uint8_t* buffer, uint16_t size) {
+    return HAL_I2C_Mem_Read(hi2c, dev_addr << 1, reg, I2C_MEMADD_SIZE_8BIT, buffer, size, HAL_MAX_DELAY);
+}
+```
+
+### Scan I2C Bus for Devices:
+
+```c
+void I2C_ScanBus(I2C_HandleTypeDef* hi2c) {
+    printf("Scanning I2C bus...\r\n");
+    
+    for (uint8_t addr = 1; addr < 128; addr++) {
+        if (HAL_I2C_IsDeviceReady(hi2c, addr << 1, 1, 10) == HAL_OK) {
+            printf("Device found at address: 0x%02X\r\n", addr);
+        }
+    }
+    
+    printf("Scan complete.\r\n");
+}
+```
+
+---
+
+## PRACTICAL EXAMPLES
+
+### Example 1: Read DS1307 RTC (Real-Time Clock)
+```c
+#define DS1307_ADDR  0x68
+
+// BCD to Decimal conversion
+uint8_t BCD2DEC(uint8_t bcd) {
+    return ((bcd / 16) * 10) + (bcd % 16);
+}
+
+// Decimal to BCD conversion
+uint8_t DEC2BCD(uint8_t dec) {
+    return ((dec / 10) * 16) + (dec % 10);
+}
+
+// Set time
+void DS1307_SetTime(uint8_t hour, uint8_t minute, uint8_t second) {
+    uint8_t data[3];
+    data[0] = DEC2BCD(second);
+    data[1] = DEC2BCD(minute);
+    data[2] = DEC2BCD(hour);
+    
+    HAL_I2C_Mem_Write(&hi2c1, DS1307_ADDR << 1, 0x00, I2C_MEMADD_SIZE_8BIT, data, 3, HAL_MAX_DELAY);
+}
+
+// Read time
+void DS1307_GetTime(uint8_t* hour, uint8_t* minute, uint8_t* second) {
+    uint8_t data[3];
+    
+    HAL_I2C_Mem_Read(&hi2c1, DS1307_ADDR << 1, 0x00, I2C_MEMADD_SIZE_8BIT, data, 3, HAL_MAX_DELAY);
+    
+    *second = BCD2DEC(data[0] & 0x7F);
+    *minute = BCD2DEC(data[1]);
+    *hour = BCD2DEC(data[2] & 0x3F);
+}
+```
+
+### Example 2: Read MPU6050 Accelerometer/Gyroscope
+```c
+#define MPU6050_ADDR        0x68
+#define MPU6050_WHO_AM_I    0x75
+#define MPU6050_PWR_MGMT_1  0x6B
+#define MPU6050_ACCEL_XOUT  0x3B
+#define MPU6050_GYRO_XOUT   0x43
+
+// Initialize MPU6050
+HAL_StatusTypeDef MPU6050_Init(void) {
+    uint8_t check;
+    
+    // Check WHO_AM_I
+    HAL_I2C_Mem_Read(&hi2c1, MPU6050_ADDR << 1, MPU6050_WHO_AM_I, I2C_MEMADD_SIZE_8BIT, &check, 1, HAL_MAX_DELAY);
+    
+    if (check == 0x68) {
+        // Wake up device
+        uint8_t data = 0x00;
+        HAL_I2C_Mem_Write(&hi2c1, MPU6050_ADDR << 1, MPU6050_PWR_MGMT_1, I2C_MEMADD_SIZE_8BIT, &data, 1, HAL_MAX_DELAY);
+        return HAL_OK;
+    }
+    
+    return HAL_ERROR;
+}
+
+// Read accelerometer
+void MPU6050_ReadAccel(int16_t* accel_x, int16_t* accel_y, int16_t* accel_z) {
+    uint8_t data[6];
+    
+    HAL_I2C_Mem_Read(&hi2c1, MPU6050_ADDR << 1, MPU6050_ACCEL_XOUT, I2C_MEMADD_SIZE_8BIT, data, 6, HAL_MAX_DELAY);
+    
+    *accel_x = (int16_t)((data[0] << 8) | data[1]);
+    *accel_y = (int16_t)((data[2] << 8) | data[3]);
+    *accel_z = (int16_t)((data[4] << 8) | data[5]);
+}
+
+// Read gyroscope
+void MPU6050_ReadGyro(int16_t* gyro_x, int16_t* gyro_y, int16_t* gyro_z) {
+    uint8_t data[6];
+    
+    HAL_I2C_Mem_Read(&hi2c1, MPU6050_ADDR << 1, MPU6050_GYRO_XOUT, I2C_MEMADD_SIZE_8BIT, data, 6, HAL_MAX_DELAY);
+    
+    *gyro_x = (int16_t)((data[0] << 8) | data[1]);
+    *gyro_y = (int16_t)((data[2] << 8) | data[3]);
+    *gyro_z = (int16_t)((data[4] << 8) | data[5]);
+}
+```
+
+### Example 3: SSD1306 OLED Display (128x64)
+```c
+#define SSD1306_ADDR  0x3C
+
+// Send command to display
+void SSD1306_WriteCommand(uint8_t cmd) {
+    uint8_t data[2] = {0x00, cmd};  // 0x00 = command mode
+    HAL_I2C_Master_Transmit(&hi2c1, SSD1306_ADDR << 1, data, 2, HAL_MAX_DELAY);
+}
+
+// Send data to display
+void SSD1306_WriteData(uint8_t* buffer, uint16_t size) {
+    uint8_t data[size + 1];
+    data[0] = 0x40;  // 0x40 = data mode
+    memcpy(&data[1], buffer, size);
+    
+    HAL_I2C_Master_Transmit(&hi2c1, SSD1306_ADDR << 1, data, size + 1, HAL_MAX_DELAY);
+}
+
+// Initialize display
+void SSD1306_Init(void) {
+    HAL_Delay(100);
+    
+    SSD1306_WriteCommand(0xAE);  // Display OFF
+    SSD1306_WriteCommand(0x20);  // Set memory addressing mode
+    SSD1306_WriteCommand(0x00);  // Horizontal addressing mode
+    SSD1306_WriteCommand(0xB0);  // Set page start address
+    SSD1306_WriteCommand(0xC8);  // Set COM output scan direction
+    SSD1306_WriteCommand(0x00);  // Set low column address
+    SSD1306_WriteCommand(0x10);  // Set high column address
+    SSD1306_WriteCommand(0x40);  // Set start line address
+    SSD1306_WriteCommand(0x81);  // Set contrast control
+    SSD1306_WriteCommand(0xFF);  // Max contrast
+    SSD1306_WriteCommand(0xA1);  // Set segment re-map
+    SSD1306_WriteCommand(0xA6);  // Set normal display
+    SSD1306_WriteCommand(0xA8);  // Set multiplex ratio
+    SSD1306_WriteCommand(0x3F);  // 1/64 duty
+    SSD1306_WriteCommand(0xA4);  // Display RAM content
+    SSD1306_WriteCommand(0xD3);  // Set display offset
+    SSD1306_WriteCommand(0x00);  // No offset
+    SSD1306_WriteCommand(0xD5);  // Set display clock divide ratio
+    SSD1306_WriteCommand(0xF0);  // Suggested value
+    SSD1306_WriteCommand(0xD9);  // Set pre-charge period
+    SSD1306_WriteCommand(0x22);  // Suggested value
+    SSD1306_WriteCommand(0xDA);  // Set com pins hardware configuration
+    SSD1306_WriteCommand(0x12);  // Alternative com pin configuration
+    SSD1306_WriteCommand(0xDB);  // Set vcomh deselect level
+    SSD1306_WriteCommand(0x20);  // Suggested value
+    SSD1306_WriteCommand(0x8D);  // Set DC-DC enable
+    SSD1306_WriteCommand(0x14);  // Enable charge pump
+    SSD1306_WriteCommand(0xAF);  // Display ON
+}
+
+// Clear display
+void SSD1306_Clear(void) {
+    uint8_t buffer[128] = {0};
+    
+    for (uint8_t page = 0; page < 8; page++) {
+        SSD1306_WriteCommand(0xB0 + page);  // Set page
+        SSD1306_WriteCommand(0x00);  // Set low column
+        SSD1306_WriteCommand(0x10);  // Set high column
+        SSD1306_WriteData(buffer, 128);
+    }
+}
+```
+
+### Example 4: PCF8574 I2C GPIO Expander
+```c
+#define PCF8574_ADDR  0x20
+
+// Write to all pins
+void PCF8574_Write(uint8_t data) {
+    HAL_I2C_Master_Transmit(&hi2c1, PCF8574_ADDR << 1, &data, 1, HAL_MAX_DELAY);
+}
+
+// Read all pins
+uint8_t PCF8574_Read(void) {
+    uint8_t data;
+    HAL_I2C_Master_Receive(&hi2c1, PCF8574_ADDR << 1, &data, 1, HAL_MAX_DELAY);
+    return data;
+}
+
+// Set individual pin
+void PCF8574_SetPin(uint8_t pin, uint8_t state) {
+    static uint8_t port_state = 0xFF;  // All high initially
+    
+    if (state) {
+        port_state |= (1 << pin);
+    } else {
+        port_state &= ~(1 << pin);
+    }
+    
+    PCF8574_Write(port_state);
+}
+```
+
+### Example 5: AT24C256 EEPROM (32KB)
+```c
+#define AT24C256_ADDR  0x50
+
+// Write byte to EEPROM
+HAL_StatusTypeDef AT24C256_WriteByte(uint16_t address, uint8_t data) {
+    HAL_StatusTypeDef status;
+    
+    status = HAL_I2C_Mem_Write(&hi2c1, AT24C256_ADDR << 1, address, I2C_MEMADD_SIZE_16BIT, &data, 1, HAL_MAX_DELAY);
+    
+    HAL_Delay(5);  // Wait for write cycle (5ms)
+    return status;
+}
+
+// Read byte from EEPROM
+HAL_StatusTypeDef AT24C256_ReadByte(uint16_t address, uint8_t* data) {
+    return HAL_I2C_Mem_Read(&hi2c1, AT24C256_ADDR << 1, address, I2C_MEMADD_SIZE_16BIT, data, 1, HAL_MAX_DELAY);
+}
+
+// Write page (32 bytes max)
+HAL_StatusTypeDef AT24C256_WritePage(uint16_t address, uint8_t* data, uint16_t size) {
+    HAL_StatusTypeDef status;
+    
+    if (size > 64) size = 64;  // Page size limit
+    
+    status = HAL_I2C_Mem_Write(&hi2c1, AT24C256_ADDR << 1, address, I2C_MEMADD_SIZE_16BIT, data, size, HAL_MAX_DELAY);
+    
+    HAL_Delay(5);  // Wait for write cycle
+    return status;
+}
+
+// Read multiple bytes
+HAL_StatusTypeDef AT24C256_ReadBuffer(uint16_t address, uint8_t* buffer, uint16_t size) {
+    return HAL_I2C_Mem_Read(&hi2c1, AT24C256_ADDR << 1, address, I2C_MEMADD_SIZE_16BIT, buffer, size, HAL_MAX_DELAY);
+}
+```
+
+### Example 6: BMP280 Pressure/Temperature Sensor
+```c
+#define BMP280_ADDR     0x76  // or 0x77
+#define BMP280_ID_REG   0xD0
+#define BMP280_CTRL     0xF4
+#define BMP280_CONFIG   0xF5
+#define BMP280_TEMP     0xFA
+#define BMP280_PRESS    0xF7
+
+// Initialize BMP280
+HAL_StatusTypeDef BMP280_Init(void) {
+    uint8_t id;
+    
+    // Read chip ID
+    HAL_I2C_Mem_Read(&hi2c1, BMP280_ADDR << 1, BMP280_ID_REG, I2C_MEMADD_SIZE_8BIT, &id, 1, HAL_MAX_DELAY);
+    
+    if (id != 0x58) return HAL_ERROR;  // Wrong chip
+    
+    // Configure sensor
+    uint8_t ctrl = 0x27;  // Normal mode, oversampling x1
+    HAL_I2C_Mem_Write(&hi2c1, BMP280_ADDR << 1, BMP280_CTRL, I2C_MEMADD_SIZE_8BIT, &ctrl, 1, HAL_MAX_DELAY);
+    
+    uint8_t config = 0xA0;  // Standby time, filter settings
+    HAL_I2C_Mem_Write(&hi2c1, BMP280_ADDR << 1, BMP280_CONFIG, I2C_MEMADD_SIZE_8BIT, &config, 1, HAL_MAX_DELAY);
+    
+    return HAL_OK;
+}
+
+// Read temperature
+int32_t BMP280_ReadTemperature(void) {
+    uint8_t data[3];
+    
+    HAL_I2C_Mem_Read(&hi2c1, BMP280_ADDR << 1, BMP280_TEMP, I2C_MEMADD_SIZE_8BIT, data, 3, HAL_MAX_DELAY);
+    
+    int32_t adc_T = ((int32_t)data[0] << 12) | ((int32_t)data[1] << 4) | ((int32_t)data[2] >> 4);
+    
+    // Apply compensation (simplified - see datasheet for full calculation)
+    return adc_T / 5120;  // Rough conversion to Celsius
+}
+
+// Read pressure
+uint32_t BMP280_ReadPressure(void) {
+    uint8_t data[3];
+    
+    HAL_I2C_Mem_Read(&hi2c1, BMP280_ADDR << 1, BMP280_PRESS, I2C_MEMADD_SIZE_8BIT, data, 3, HAL_MAX_DELAY);
+    
+    uint32_t adc_P = ((uint32_t)data[0] << 12) | ((uint32_t)data[1] << 4) | ((uint32_t)data[2] >> 4);
+    
+    // Apply compensation (simplified)
+    return adc_P / 256;  // Rough conversion to Pa
+}
+```
+
+---
+
+## COMMON I2C DEVICE ADDRESSES
+
+| Device | Address (7-bit) | Description |
+|--------|-----------------|-------------|
+| PCF8574 | 0x20-0x27 | I/O Expander |
+| DS1307 | 0x68 | Real-Time Clock |
+| MPU6050 | 0x68, 0x69 | Accel/Gyro |
+| BMP280 | 0x76, 0x77 | Pressure Sensor |
+| SSD1306 | 0x3C, 0x3D | OLED Display |
+| AT24C256 | 0x50-0x57 | EEPROM |
+| MCP23017 | 0x20-0x27 | 16-bit I/O Expander |
+| ADS1115 | 0x48-0x4B | 16-bit ADC |
+| PCA9685 | 0x40-0x7F | PWM Driver |
+| HTU21D | 0x40 | Humidity Sensor |
+
+---
+
+## ERROR HANDLING
+
+```c
+// Check if device is present
+HAL_StatusTypeDef CheckDevice(uint8_t addr) {
+    return HAL_I2C_IsDeviceReady(&hi2c1, addr << 1, 3, 100);
+}
+
+// Robust read with error handling
+HAL_StatusTypeDef SafeI2C_Read(uint8_t addr, uint8_t reg, uint8_t* data) {
+    HAL_StatusTypeDef status;
+    uint8_t retries = 3;
+    
+    while (retries--) {
+        status = HAL_I2C_Mem_Read(&hi2c1, addr << 1, reg, I2C_MEMADD_SIZE_8BIT, data, 1, 100);
+        
+        if (status == HAL_OK) {
+            return HAL_OK;
+        }
+        
+        HAL_Delay(10);  // Wait before retry
+    }
+    
+    return HAL_ERROR;
+}
+
+// Handle I2C errors
+void HandleI2C_Error(HAL_StatusTypeDef status) {
+    if (status == HAL_TIMEOUT) {
+        printf("I2C Timeout\r\n");
+        // Reset I2C
+        HAL_I2C_DeInit(&hi2c1);
+        HAL_I2C_Init(&hi2c1);
+    }
+    else if (status == HAL_ERROR) {
+        printf("I2C Error\r\n");
+        uint32_t error = HAL_I2C_GetError(&hi2c1);
+        printf("Error code: 0x%08lX\r\n", error);
+    }
+}
+```
+
+---
+
+## I2C BUS RECOVERY
+
+```c
+// Recover stuck I2C bus
+void I2C_BusRecovery(void) {
+    // Disable I2C
+    HAL_I2C_DeInit(&hi2c1);
+    
+    // Configure SCL and SDA as GPIO
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+    GPIO_InitStruct.Pin = GPIO_PIN_8 | GPIO_PIN_9;
+    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_OD;
+    GPIO_InitStruct.Pull = GPIO_PULLUP;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
+    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+    
+    // Generate clock pulses
+    for (int i = 0; i < 9; i++) {
+        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_8, GPIO_PIN_RESET);
+        HAL_Delay(1);
+        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_8, GPIO_PIN_SET);
+        HAL_Delay(1);
+    }
+    
+    // Re-initialize I2C
+    MX_I2C1_Init();
+}
+```
+
+---
+
+## TROUBLESHOOTING
+
+1. **Device not responding (NACK)**:
+   - Verify device address (7-bit vs 8-bit)
+   - Check pull-up resistors (4.7kΩ typical)
+   - Verify power supply to device
+   - Check wiring (SDA/SCL not swapped)
+
+2. **Bus timeout**:
+   - One device holding line low
+   - Missing pull-up resistors
+   - Use bus recovery function
+
+3. **Intermittent communication**:
+   - Weak pull-ups (use 2.2kΩ for faster speeds)
+   - Cable too long (keep under 1 meter)
+   - EMI interference
+
+4. **Wrong data received**:
+   - Check device datasheet for register map
+   - Verify endianness (MSB/LSB order)
+   - Check if device needs initialization sequence
+
+---
+
+## NOTES
+
+1. I2C1 (PB8/PB9) is already configured in your .ioc - use it directly
+2. Always use external pull-up resistors (2.2kΩ - 10kΩ)
+3. Standard speed: 100kHz, Fast speed: 400kHz
+4. Most devices use 7-bit addressing
+5. Left-shift address by 1 for HAL functions (addr << 1)
+6. Check device datasheet for required delays after writes
+7. Use I2C_Mem functions for register-based devices (simpler)
+8. Maximum bus length depends on capacitance and speed
+
+---
+
+## COMMON I2C MODULES/SENSORS
+
+**Displays:**
+- SSD1306 OLED (0.96", 128x64)
+- LCD with I2C backpack (PCF8574)
+
+**Sensors:**
+- MPU6050/MPU9250 (IMU)
+- BMP280/BME280 (Pressure/Temp/Humidity)
+- HTU21D (Humidity/Temperature)
+- ADS1115 (16-bit ADC)
+
+**Memory:**
+- AT24Cxx EEPROM series
+- DS1307/DS3231 RTC with SRAM
+
+**I/O Expansion:**
+- PCF8574 (8-bit)
+- MCP23017 (16-bit)
+- PCA9685 (16-channel PWM)
+
+**Other:**
+- MPR121 (Capacitive touch)
+- VL53L0X (ToF distance sensor)
+- INA219 (Current/Power monitor)

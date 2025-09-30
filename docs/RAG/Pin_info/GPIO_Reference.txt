@@ -1,0 +1,531 @@
+# GPIO - General Purpose Input/Output
+## STM32F051C6 Pin Reference Guide
+
+---
+
+## Available GPIO Pins
+
+### Port A (16 pins):
+PA0, PA1, PA2, PA3, PA4, PA5, PA6, PA7, PA8, PA9, PA10, PA11, PA12, PA13, PA14, PA15
+
+### Port B (16 pins):
+PB0, PB1, PB2, PB3, PB4, PB5, PB6, PB7, PB8, PB9, PB10, PB11, PB12, PB13, PB14, PB15
+
+### Port C (3 pins):
+PC13, PC14, PC15
+
+### Port F (4 pins):
+PF0, PF1, PF6, PF7
+
+---
+
+## YOUR CURRENT CONFIGURATION (from .ioc)
+
+### ✅ Already Initialized - LEDs (PB0-PB7):
+```
+PB0 → GPIO_Output (LED0)
+PB1 → GPIO_Output (LED1)
+PB2 → GPIO_Output (LED2)
+PB3 → GPIO_Output (LED3)
+PB4 → GPIO_Output (LED4)
+PB5 → GPIO_Output (LED5)
+PB6 → GPIO_Output (LED6)
+PB7 → GPIO_Output (LED7)
+```
+
+### 🆓 Free for Manual Initialization:
+- **PA0-PA3**: Available (can be buttons or other functions)
+- **PA4**: Available
+- **PA8, PA11-PA12**: Available
+- **PA15**: Available
+- **PB10-PB15**: Available
+- **PC13-PC15**: Available
+- **PF0-PF1, PF6-PF7**: Available
+
+### ⚠️ Reserved/In Use:
+- **PA5-PA7**: SPI1 (SCK, MISO, MOSI)
+- **PA9-PA10**: USART1 (TX, RX)
+- **PA13-PA14**: Debug (SWDIO, SWCLK) - Keep for debugging!
+- **PB8-PB9**: I2C1 (SCL, SDA)
+
+---
+
+## INITIALIZATION CODE (For Pins Not in .ioc)
+
+### Initialize Single Output Pin:
+```c
+void GPIO_Init_Output(GPIO_TypeDef* port, uint16_t pin) {
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+    
+    // Enable clock for the port
+    if (port == GPIOA) __HAL_RCC_GPIOA_CLK_ENABLE();
+    else if (port == GPIOB) __HAL_RCC_GPIOB_CLK_ENABLE();
+    else if (port == GPIOC) __HAL_RCC_GPIOC_CLK_ENABLE();
+    else if (port == GPIOF) __HAL_RCC_GPIOF_CLK_ENABLE();
+    
+    // Configure as output
+    GPIO_InitStruct.Pin = pin;
+    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;  // Push-pull output
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(port, &GPIO_InitStruct);
+}
+
+// Example usage:
+GPIO_Init_Output(GPIOC, GPIO_PIN_13);  // PC13 as output
+GPIO_Init_Output(GPIOA, GPIO_PIN_4);   // PA4 as output
+```
+
+### Initialize Single Input Pin:
+```c
+void GPIO_Init_Input(GPIO_TypeDef* port, uint16_t pin, uint32_t pull) {
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+    
+    // Enable clock
+    if (port == GPIOA) __HAL_RCC_GPIOA_CLK_ENABLE();
+    else if (port == GPIOB) __HAL_RCC_GPIOB_CLK_ENABLE();
+    else if (port == GPIOC) __HAL_RCC_GPIOC_CLK_ENABLE();
+    else if (port == GPIOF) __HAL_RCC_GPIOF_CLK_ENABLE();
+    
+    // Configure as input
+    GPIO_InitStruct.Pin = pin;
+    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+    GPIO_InitStruct.Pull = pull;  // GPIO_NOPULL, GPIO_PULLUP, or GPIO_PULLDOWN
+    HAL_GPIO_Init(port, &GPIO_InitStruct);
+}
+
+// Example usage:
+GPIO_Init_Input(GPIOA, GPIO_PIN_0, GPIO_PULLUP);  // Button with pull-up
+GPIO_Init_Input(GPIOA, GPIO_PIN_1, GPIO_PULLDOWN);  // Button with pull-down
+```
+
+### Initialize Buttons (PA0-PA3):
+```c
+void Init_Buttons(void) {
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+    
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    
+    // Configure all 4 buttons at once
+    GPIO_InitStruct.Pin = GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_2 | GPIO_PIN_3;
+    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+    GPIO_InitStruct.Pull = GPIO_PULLUP;  // Use PULLDOWN if buttons pull to VCC
+    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+}
+
+// Call in main():
+Init_Buttons();
+```
+
+### Initialize with External Interrupt:
+```c
+void GPIO_Init_EXTI(GPIO_TypeDef* port, uint16_t pin, uint32_t pull, uint32_t edge) {
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+    
+    // Enable clock
+    if (port == GPIOA) __HAL_RCC_GPIOA_CLK_ENABLE();
+    else if (port == GPIOB) __HAL_RCC_GPIOB_CLK_ENABLE();
+    else if (port == GPIOC) __HAL_RCC_GPIOC_CLK_ENABLE();
+    
+    // Configure pin with interrupt
+    GPIO_InitStruct.Pin = pin;
+    GPIO_InitStruct.Mode = edge;  // GPIO_MODE_IT_FALLING, _RISING, or _RISING_FALLING
+    GPIO_InitStruct.Pull = pull;
+    HAL_GPIO_Init(port, &GPIO_InitStruct);
+    
+    // Enable NVIC interrupt
+    if (pin <= GPIO_PIN_1) {
+        HAL_NVIC_SetPriority(EXTI0_1_IRQn, 2, 0);
+        HAL_NVIC_EnableIRQ(EXTI0_1_IRQn);
+    } else if (pin <= GPIO_PIN_3) {
+        HAL_NVIC_SetPriority(EXTI2_3_IRQn, 2, 0);
+        HAL_NVIC_EnableIRQ(EXTI2_3_IRQn);
+    } else {
+        HAL_NVIC_SetPriority(EXTI4_15_IRQn, 2, 0);
+        HAL_NVIC_EnableIRQ(EXTI4_15_IRQn);
+    }
+}
+
+// Example: Button on PA0 with falling edge interrupt
+GPIO_Init_EXTI(GPIOA, GPIO_PIN_0, GPIO_PULLUP, GPIO_MODE_IT_FALLING);
+
+// Interrupt callback (in main.c or stm32f0xx_it.c):
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+    if (GPIO_Pin == GPIO_PIN_0) {
+        // Button pressed - do something
+        HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);  // Toggle LED0
+    }
+}
+```
+
+---
+
+## USAGE CODE (For Already Initialized Pins)
+
+### Control LEDs (PB0-PB7 Already Initialized):
+
+```c
+// Turn individual LED ON
+HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);    // LED0 ON
+
+// Turn individual LED OFF
+HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_RESET);  // LED0 OFF
+
+// Toggle LED
+HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);  // LED0 toggle
+
+// Control multiple LEDs at once
+HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0 | GPIO_PIN_2 | GPIO_PIN_4, GPIO_PIN_SET);  // LEDs 0,2,4 ON
+HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1 | GPIO_PIN_3 | GPIO_PIN_5, GPIO_PIN_RESET); // LEDs 1,3,5 OFF
+
+// Write 8-bit pattern to all LEDs (PB0-PB7)
+uint8_t pattern = 0xAA;  // Binary: 10101010
+GPIOB->ODR = (GPIOB->ODR & 0xFF00) | pattern;
+
+// Alternative: Set specific bits
+GPIOB->BSRR = GPIO_PIN_0 | GPIO_PIN_2;  // Set pins 0 and 2
+GPIOB->BRR = GPIO_PIN_1 | GPIO_PIN_3;   // Reset pins 1 and 3
+
+// Read current LED state
+GPIO_PinState led_state = HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_0);
+if (led_state == GPIO_PIN_SET) {
+    // LED is currently ON
+}
+```
+
+### Read Button State:
+
+```c
+// Read single button (assuming buttons on PA0-PA3)
+GPIO_PinState button_state = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0);
+
+if (button_state == GPIO_PIN_RESET) {
+    // Button pressed (active low with pull-up)
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);  // Turn on LED
+} else {
+    // Button released
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_RESET);  // Turn off LED
+}
+
+// Check all 4 buttons and create bitmask
+uint8_t buttons = 0;
+if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET) buttons |= 0x01;  // SW0
+if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1) == GPIO_PIN_RESET) buttons |= 0x02;  // SW1
+if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_2) == GPIO_PIN_RESET) buttons |= 0x04;  // SW2
+if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_3) == GPIO_PIN_RESET) buttons |= 0x08;  // SW3
+
+// Now buttons variable contains state of all 4 buttons
+```
+
+---
+
+## PRACTICAL EXAMPLES
+
+### Example 1: Simple Button to LED Control
+```c
+void Button_LED_Control(void) {
+    // SW0 (PA0) controls LED0 (PB0)
+    if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET) {
+        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);
+    } else {
+        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_RESET);
+    }
+}
+```
+
+### Example 2: LED Chaser Pattern
+```c
+void LED_Chaser(void) {
+    static uint8_t position = 0;
+    
+    // Clear all LEDs
+    GPIOB->ODR &= 0xFF00;
+    
+    // Set current position
+    GPIOB->ODR |= (1 << position);
+    
+    // Move to next position
+    position = (position + 1) % 8;
+    
+    HAL_Delay(100);
+}
+
+// In main loop:
+while(1) {
+    LED_Chaser();
+}
+```
+
+### Example 3: Binary Counter on LEDs
+```c
+void LED_Binary_Counter(void) {
+    static uint8_t count = 0;
+    
+    // Display count on LEDs
+    GPIOB->ODR = (GPIOB->ODR & 0xFF00) | count;
+    
+    count++;
+    HAL_Delay(500);
+}
+
+// In main loop:
+while(1) {
+    LED_Binary_Counter();
+}
+```
+
+### Example 4: Button Debouncing
+```c
+GPIO_PinState Read_Button_Debounced(GPIO_TypeDef* port, uint16_t pin) {
+    if (HAL_GPIO_ReadPin(port, pin) == GPIO_PIN_RESET) {
+        HAL_Delay(20);  // Debounce delay
+        if (HAL_GPIO_ReadPin(port, pin) == GPIO_PIN_RESET) {
+            // Wait for button release
+            while(HAL_GPIO_ReadPin(port, pin) == GPIO_PIN_RESET);
+            HAL_Delay(20);  // Debounce on release
+            return GPIO_PIN_RESET;  // Button was pressed
+        }
+    }
+    return GPIO_PIN_SET;  // Button not pressed
+}
+
+// Usage:
+if (Read_Button_Debounced(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET) {
+    // Button was pressed and released
+    HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);
+}
+```
+
+### Example 5: LED Bargraph Display
+```c
+void LED_Bargraph(uint8_t level) {
+    // level: 0-8 (number of LEDs to light)
+    uint8_t pattern = 0;
+    
+    for (uint8_t i = 0; i < level; i++) {
+        pattern |= (1 << i);
+    }
+    
+    GPIOB->ODR = (GPIOB->ODR & 0xFF00) | pattern;
+}
+
+// Usage with ADC:
+uint16_t adc_value = ADC_Read_Channel(ADC_CHANNEL_4);
+uint8_t level = (adc_value * 8) / 4095;  // Scale to 0-8
+LED_Bargraph(level);
+```
+
+### Example 6: Traffic Light Sequence
+```c
+void Traffic_Light(void) {
+    // Red (LED0)
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1 | GPIO_PIN_2, GPIO_PIN_RESET);
+    HAL_Delay(3000);
+    
+    // Yellow (LED1)
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0 | GPIO_PIN_2, GPIO_PIN_RESET);
+    HAL_Delay(1000);
+    
+    // Green (LED2)
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0 | GPIO_PIN_1, GPIO_PIN_RESET);
+    HAL_Delay(3000);
+}
+```
+
+### Example 7: Knight Rider Effect
+```c
+void Knight_Rider_Effect(void) {
+    // Forward
+    for (int i = 0; i < 8; i++) {
+        GPIOB->ODR = (GPIOB->ODR & 0xFF00) | (1 << i);
+        HAL_Delay(50);
+    }
+    
+    // Backward
+    for (int i = 6; i > 0; i--) {
+        GPIOB->ODR = (GPIOB->ODR & 0xFF00) | (1 << i);
+        HAL_Delay(50);
+    }
+}
+```
+
+### Example 8: Button State Machine
+```c
+typedef enum {
+    STATE_IDLE,
+    STATE_BUTTON_PRESSED,
+    STATE_ACTION
+} ButtonState_t;
+
+ButtonState_t button_state = STATE_IDLE;
+
+void Button_State_Machine(void) {
+    switch(button_state) {
+        case STATE_IDLE:
+            if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET) {
+                button_state = STATE_BUTTON_PRESSED;
+            }
+            break;
+            
+        case STATE_BUTTON_PRESSED:
+            HAL_Delay(20);  // Debounce
+            if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET) {
+                button_state = STATE_ACTION;
+            } else {
+                button_state = STATE_IDLE;
+            }
+            break;
+            
+        case STATE_ACTION:
+            // Do something
+            HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);
+            
+            // Wait for release
+            while(HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET);
+            button_state = STATE_IDLE;
+            break;
+    }
+}
+```
+
+---
+
+## GPIO MODES
+
+```c
+GPIO_MODE_INPUT             // Digital input
+GPIO_MODE_OUTPUT_PP         // Push-pull output
+GPIO_MODE_OUTPUT_OD         // Open-drain output
+GPIO_MODE_AF_PP             // Alternate function push-pull
+GPIO_MODE_AF_OD             // Alternate function open-drain
+GPIO_MODE_ANALOG            // Analog mode (for ADC/DAC)
+GPIO_MODE_IT_RISING         // External interrupt rising edge
+GPIO_MODE_IT_FALLING        // External interrupt falling edge
+GPIO_MODE_IT_RISING_FALLING // External interrupt both edges
+GPIO_MODE_EVT_RISING        // Event rising edge
+GPIO_MODE_EVT_FALLING       // Event falling edge
+GPIO_MODE_EVT_RISING_FALLING// Event both edges
+```
+
+---
+
+## PULL RESISTOR OPTIONS
+
+```c
+GPIO_NOPULL     // No pull-up or pull-down (floating)
+GPIO_PULLUP     // Internal pull-up resistor (~40kΩ)
+GPIO_PULLDOWN   // Internal pull-down resistor (~40kΩ)
+```
+
+**Button recommendations:**
+- Active LOW (button to GND): Use `GPIO_PULLUP`
+- Active HIGH (button to VCC): Use `GPIO_PULLDOWN`
+
+---
+
+## SPEED OPTIONS
+
+```c
+GPIO_SPEED_FREQ_LOW       // Low speed (2 MHz)
+GPIO_SPEED_FREQ_MEDIUM    // Medium speed (10 MHz)
+GPIO_SPEED_FREQ_HIGH      // High speed (50 MHz)
+```
+
+**Recommendations:**
+- LEDs, buttons: `GPIO_SPEED_FREQ_LOW`
+- SPI, I2C: `GPIO_SPEED_FREQ_HIGH`
+- High-speed signals: `GPIO_SPEED_FREQ_HIGH`
+
+---
+
+## DIRECT REGISTER ACCESS (Advanced)
+
+```c
+// Faster than HAL functions for time-critical code
+
+// Set pin (turn ON)
+GPIOB->BSRR = GPIO_PIN_0;  // Set PB0
+
+// Reset pin (turn OFF)
+GPIOB->BRR = GPIO_PIN_0;   // Reset PB0 (or use BSRR upper 16 bits)
+
+// Toggle pin
+GPIOB->ODR ^= GPIO_PIN_0;  // Toggle PB0
+
+// Read input
+if (GPIOA->IDR & GPIO_PIN_0) {
+    // Pin is HIGH
+}
+
+// Write multiple pins atomically
+GPIOB->ODR = (GPIOB->ODR & 0xFF00) | 0x55;  // Write pattern to PB0-PB7
+```
+
+---
+
+## TROUBLESHOOTING
+
+1. **GPIO not working**:
+   - Check if clock is enabled for the port
+   - Verify pin configuration (mode, pull, speed)
+   - Check for pin conflicts with other peripherals
+
+2. **LED always ON/OFF**:
+   - Check GPIO mode (should be OUTPUT_PP)
+   - Verify pin number is correct
+   - Check hardware connection and polarity
+
+3. **Button not responding**:
+   - Check pull-up/pull-down configuration
+   - Verify button polarity (active LOW or HIGH)
+   - Add debouncing delay
+   - Check hardware connection
+
+4. **Intermittent behavior**:
+   - Add debouncing for buttons
+   - Check for loose connections
+   - Verify power supply stability
+
+---
+
+## PIN SUMMARY FOR YOUR BOARD
+
+### ✅ Available for General GPIO:
+| Pin | Current Use | Can Be Used For |
+|-----|-------------|-----------------|
+| PA0-PA3 | Free | Buttons, GPIO, ADC, Timers |
+| PA4 | Free | GPIO, ADC, DAC |
+| PA11-PA12 | Free | GPIO, USART1 flow control |
+| PA15 | Free | GPIO, SPI1_NSS |
+| PB10-PB15 | Free | GPIO, Timers |
+| PC13-PC15 | Free | GPIO, RTC |
+| PF0-PF1, PF6-PF7 | Free | GPIO |
+
+### ✅ Already Configured (Ready to Use):
+| Pin | Function | Usage |
+|-----|----------|-------|
+| PB0-PB7 | LEDs | HAL_GPIO_WritePin(), TogglePin() |
+
+### ❌ In Use (Avoid):
+| Pin | Used By |
+|-----|---------|
+| PA5-PA7 | SPI1 |
+| PA9-PA10 | USART1 |
+| PA13-PA14 | Debug |
+| PB8-PB9 | I2C1 |
+
+---
+
+## NOTES
+
+1. LEDs (PB0-PB7) are already initialized - use them directly!
+2. PA13/PA14 are debugging pins - keep them for SWDIO/SWCLK
+3. Internal pull-up/pull-down resistors are ~40kΩ
+4. Maximum output current per pin: 25 mA
+5. Maximum total current for all pins: 120 mA
+6. Use external resistors for LEDs (220-470Ω typical)
+7. Always check for alternate function conflicts before using pins
+8. Debounce mechanical buttons (20-50ms typical)

@@ -1,0 +1,758 @@
+# DAC - Digital-to-Analog Converter
+## STM32F051C6 DAC Reference
+
+---
+
+## Available DAC Channels
+
+The STM32F051C6 has **1 DAC** with **1 output channel**:
+
+| Channel | Pin | Conflicts |
+|---------|-----|-----------|
+| **DAC1_OUT1** | PA4 | ADC_IN4, SPI1_NSS |
+
+**Resolution**: 12-bit (0-4095)  
+**Output Range**: 0V to VDDA (typically 3.3V)
+
+---
+
+## YOUR CURRENT CONFIGURATION
+
+### DAC Pin Status:
+- **PA4**: Free ✅ (can use for DAC)
+- **Note**: PA4 can be used for DAC OR ADC, not both simultaneously
+
+---
+
+## INITIALIZATION
+
+### Basic DAC Initialization:
+```c
+DAC_HandleTypeDef hdac;
+
+void MX_DAC_Init(void) {
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+    DAC_ChannelConfTypeDef sConfig = {0};
+    
+    // Enable clocks
+    __HAL_RCC_DAC1_CLK_ENABLE();
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    
+    // Configure PA4 as analog
+    GPIO_InitStruct.Pin = GPIO_PIN_4;
+    GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+    
+    // Configure DAC
+    hdac.Instance = DAC;
+    if (HAL_DAC_Init(&hdac) != HAL_OK) {
+        Error_Handler();
+    }
+    
+    // Configure DAC channel
+    sConfig.DAC_Trigger = DAC_TRIGGER_NONE;
+    sConfig.DAC_OutputBuffer = DAC_OUTPUTBUFFER_ENABLE;
+    
+    if (HAL_DAC_ConfigChannel(&hdac, &sConfig, DAC_CHANNEL_1) != HAL_OK) {
+        Error_Handler();
+    }
+    
+    // Start DAC
+    HAL_DAC_Start(&hdac, DAC_CHANNEL_1);
+}
+```
+
+---
+
+## BASIC USAGE
+
+### Set DAC Output Value:
+```c
+// Set 12-bit value (0-4095)
+void DAC_SetValue(uint16_t value) {
+    HAL_DAC_SetValue(&hdac, DAC_CHANNEL_1, DAC_ALIGN_12B_R, value);
+}
+
+// Examples:
+DAC_SetValue(0);       // 0V
+DAC_SetValue(2048);    // ~1.65V (half of 3.3V)
+DAC_SetValue(4095);    // 3.3V (max)
+```
+
+### Set DAC Output Voltage:
+```c
+void DAC_SetVoltage(float voltage) {
+    // Voltage should be 0.0 to 3.3V
+    if (voltage < 0.0f) voltage = 0.0f;
+    if (voltage > 3.3f) voltage = 3.3f;
+    
+    uint16_t dac_value = (uint16_t)((voltage / 3.3f) * 4095.0f);
+    DAC_SetValue(dac_value);
+}
+
+// Examples:
+DAC_SetVoltage(0.0f);    // 0V
+DAC_SetVoltage(1.65f);   // 1.65V
+DAC_SetVoltage(3.3f);    // 3.3V
+```
+
+### Read Current DAC Value:
+```c
+uint16_t DAC_GetValue(void) {
+    return HAL_DAC_GetValue(&hdac, DAC_CHANNEL_1);
+}
+```
+
+---
+
+## PRACTICAL EXAMPLES
+
+### Example 1: Generate Sawtooth Wave
+```c
+void Generate_Sawtooth(void) {
+    for (uint16_t i = 0; i <= 4095; i++) {
+        DAC_SetValue(i);
+        HAL_Delay(1);  // Adjust for frequency
+    }
+}
+
+void Continuous_Sawtooth(void) {
+    while(1) {
+        Generate_Sawtooth();
+    }
+}
+```
+
+### Example 2: Generate Triangle Wave
+```c
+void Generate_Triangle(void) {
+    // Rising edge
+    for (uint16_t i = 0; i <= 4095; i++) {
+        DAC_SetValue(i);
+        HAL_Delay(1);
+    }
+    
+    // Falling edge
+    for (uint16_t i = 4095; i > 0; i--) {
+        DAC_SetValue(i);
+        HAL_Delay(1);
+    }
+}
+
+void Continuous_Triangle(void) {
+    while(1) {
+        Generate_Triangle();
+    }
+}
+```
+
+### Example 3: Generate Sine Wave
+```c
+#include <math.h>
+
+#define SINE_SAMPLES 360
+
+void Generate_Sine_Wave(float frequency_hz) {
+    float delay_ms = (1000.0f / frequency_hz) / SINE_SAMPLES;
+    
+    for (uint16_t i = 0; i < SINE_SAMPLES; i++) {
+        float angle = (i * 2.0f * 3.14159f) / SINE_SAMPLES;
+        float sine_value = sin(angle);
+        
+        // Convert -1 to 1 range to 0 to 4095
+        uint16_t dac_value = (uint16_t)(((sine_value + 1.0f) / 2.0f) * 4095.0f);
+        
+        DAC_SetValue(dac_value);
+        
+        // Delay for desired frequency
+        uint32_t delay_us = (uint32_t)(delay_ms * 1000.0f);
+        for (uint32_t j = 0; j < delay_us; j++) {
+            __NOP();  // Crude microsecond delay
+        }
+    }
+}
+
+void Continuous_Sine(float freq) {
+    while(1) {
+        Generate_Sine_Wave(freq);
+    }
+}
+
+// Usage:
+Continuous_Sine(1.0f);    // 1 Hz sine wave
+Continuous_Sine(10.0f);   // 10 Hz sine wave
+```
+
+### Example 4: Generate Square Wave
+```c
+void Generate_Square_Wave(float frequency_hz) {
+    uint32_t half_period_ms = (uint32_t)((1000.0f / frequency_hz) / 2.0f);
+    
+    DAC_SetValue(4095);  // High
+    HAL_Delay(half_period_ms);
+    
+    DAC_SetValue(0);     // Low
+    HAL_Delay(half_period_ms);
+}
+
+void Continuous_Square(float freq) {
+    while(1) {
+        Generate_Square_Wave(freq);
+    }
+}
+```
+
+### Example 5: Audio Tone Generation
+```c
+// Generate simple audio tones
+
+#define NOTE_C4  262
+#define NOTE_D4  294
+#define NOTE_E4  330
+#define NOTE_F4  349
+#define NOTE_G4  392
+#define NOTE_A4  440
+#define NOTE_B4  494
+
+void Play_Tone_DAC(uint16_t frequency, uint16_t duration_ms) {
+    uint32_t cycles = (duration_ms * frequency) / 1000;
+    
+    for (uint32_t i = 0; i < cycles; i++) {
+        Generate_Sine_Wave(frequency);
+    }
+}
+
+void Play_Melody_DAC(void) {
+    Play_Tone_DAC(NOTE_C4, 300);
+    Play_Tone_DAC(NOTE_D4, 300);
+    Play_Tone_DAC(NOTE_E4, 300);
+    Play_Tone_DAC(NOTE_F4, 300);
+    Play_Tone_DAC(NOTE_G4, 600);
+}
+```
+
+### Example 6: Voltage Reference Generator
+```c
+// Generate stable reference voltage for external circuit
+
+void Set_Reference_Voltage(float voltage) {
+    DAC_SetVoltage(voltage);
+    // Voltage now stable on PA4
+}
+
+// Examples:
+Set_Reference_Voltage(1.25f);  // 1.25V reference
+Set_Reference_Voltage(2.5f);   // 2.5V reference
+```
+
+### Example 7: LED Brightness Control
+```c
+// Control LED brightness using DAC output
+// Connect LED through transistor driven by PA4
+
+void Set_LED_Brightness(uint8_t brightness) {
+    // brightness: 0-100%
+    uint16_t dac_value = (brightness * 4095) / 100;
+    DAC_SetValue(dac_value);
+}
+
+void Fade_LED_DAC(void) {
+    // Fade in
+    for (uint8_t i = 0; i <= 100; i++) {
+        Set_LED_Brightness(i);
+        HAL_Delay(10);
+    }
+    
+    // Fade out
+    for (uint8_t i = 100; i > 0; i--) {
+        Set_LED_Brightness(i);
+        HAL_Delay(10);
+    }
+}
+```
+
+### Example 8: Programmable Power Supply
+```c
+// Use DAC with amplifier to create adjustable voltage output
+
+float output_voltage = 0.0f;
+
+void Set_Power_Supply_Voltage(float voltage) {
+    // Assuming 1:1 amplifier, or adjust for gain
+    DAC_SetVoltage(voltage);
+    output_voltage = voltage;
+}
+
+void Increment_Voltage(float step) {
+    output_voltage += step;
+    if (output_voltage > 3.3f) output_voltage = 3.3f;
+    DAC_SetVoltage(output_voltage);
+}
+
+void Decrement_Voltage(float step) {
+    output_voltage -= step;
+    if (output_voltage < 0.0f) output_voltage = 0.0f;
+    DAC_SetVoltage(output_voltage);
+}
+
+// Control with buttons:
+void Control_Power_Supply(void) {
+    if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET) {
+        Increment_Voltage(0.1f);  // +0.1V
+        HAL_Delay(200);
+    }
+    
+    if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1) == GPIO_PIN_RESET) {
+        Decrement_Voltage(0.1f);  // -0.1V
+        HAL_Delay(200);
+    }
+}
+```
+
+---
+
+## TIMER-TRIGGERED DAC (Advanced)
+
+### Generate Waveform with Timer Trigger:
+```c
+void MX_DAC_Timer_Init(void) {
+    DAC_ChannelConfTypeDef sConfig = {0};
+    
+    // Initialize DAC with timer trigger
+    hdac.Instance = DAC;
+    HAL_DAC_Init(&hdac);
+    
+    // Configure for timer trigger
+    sConfig.DAC_Trigger = DAC_TRIGGER_T2_TRGO;  // TIM2 TRGO event
+    sConfig.DAC_OutputBuffer = DAC_OUTPUTBUFFER_ENABLE;
+    HAL_DAC_ConfigChannel(&hdac, &sConfig, DAC_CHANNEL_1);
+}
+
+// Pre-calculated sine wave table
+const uint16_t sine_table[100] = {
+    2048, 2176, 2304, 2431, 2557, 2680, 2801, 2919, 3033, 3143,
+    3249, 3350, 3446, 3536, 3621, 3700, 3773, 3839, 3899, 3952,
+    3999, 4038, 4071, 4096, 4114, 4125, 4128, 4125, 4114, 4096,
+    4071, 4038, 3999, 3952, 3899, 3839, 3773, 3700, 3621, 3536,
+    3446, 3350, 3249, 3143, 3033, 2919, 2801, 2680, 2557, 2431,
+    2304, 2176, 2048, 1920, 1792, 1665, 1539, 1416, 1295, 1177,
+    1063, 953, 847, 746, 650, 560, 475, 396, 323, 257,
+    197, 144, 97, 58, 25, 0, -18, -29, -32, -29,
+    -18, 0, 25, 58, 97, 144, 197, 257, 323, 396,
+    475, 560, 650, 746, 847, 953, 1063, 1177, 1295, 1416
+};
+
+void Start_DAC_DMA_Waveform(void) {
+    // Start DAC with DMA
+    HAL_DAC_Start_DMA(&hdac, DAC_CHANNEL_1, (uint32_t*)sine_table, 100, DAC_ALIGN_12B_R);
+}
+```
+
+---
+
+## DAC ALIGNMENT
+
+DAC supports three data alignments:
+
+```c
+// Right-aligned 12-bit
+DAC_ALIGN_12B_R  // Value: 0x0000 to 0x0FFF
+
+// Left-aligned 12-bit  
+DAC_ALIGN_12B_L  // Value: 0x0000 to 0xFFF0
+
+// Right-aligned 8-bit
+DAC_ALIGN_8B_R   // Value: 0x00 to 0xFF
+```
+
+**Most common: DAC_ALIGN_12B_R**
+
+---
+
+## DAC TRIGGER SOURCES
+
+```c
+DAC_TRIGGER_NONE          // Software trigger
+DAC_TRIGGER_T2_TRGO       // Timer 2 TRGO event
+DAC_TRIGGER_T3_TRGO       // Timer 3 TRGO event
+DAC_TRIGGER_T6_TRGO       // Timer 6 TRGO event
+DAC_TRIGGER_T7_TRGO       // Timer 7 TRGO event
+DAC_TRIGGER_T15_TRGO      // Timer 15 TRGO event
+DAC_TRIGGER_EXT_IT9       // External interrupt 9
+DAC_TRIGGER_SOFTWARE      // Software trigger
+```
+
+---
+
+## OUTPUT BUFFER
+
+The DAC has an output buffer that can be enabled or disabled:
+
+```c
+// Buffer enabled (default, recommended)
+sConfig.DAC_OutputBuffer = DAC_OUTPUTBUFFER_ENABLE;
+// - Can drive loads up to ~5kΩ
+// - Lower output impedance
+// - Slight offset voltage
+
+// Buffer disabled (for high impedance loads only)
+sConfig.DAC_OutputBuffer = DAC_OUTPUTBUFFER_DISABLE;
+// - Cannot drive low impedance loads
+// - Higher output impedance
+// - More accurate voltage
+```
+
+**Recommendation: Enable output buffer for most applications**
+
+---
+
+## DAC RESOLUTION & ACCURACY
+
+### Resolution:
+- **12-bit**: 4096 steps
+- **Step size**: 3.3V / 4096 = 0.806 mV
+
+### Accuracy:
+- **Typical DNL**: ±1 LSB
+- **Typical INL**: ±2 LSB
+- **Offset error**: ±10 mV typical
+- **Gain error**: ±1% typical
+
+### Conversion Time:
+- **Settling time**: ~3 µs typical
+- **Maximum output rate**: ~1 MSPS
+
+---
+
+## VOLTAGE CONVERSION FORMULAS
+
+```c
+// DAC value to voltage
+float DAC_Value_To_Voltage(uint16_t value) {
+    return (value * 3.3f) / 4095.0f;
+}
+
+// Voltage to DAC value
+uint16_t Voltage_To_DAC_Value(float voltage) {
+    return (uint16_t)((voltage / 3.3f) * 4095.0f);
+}
+
+// Percentage to DAC value
+uint16_t Percent_To_DAC_Value(uint8_t percent) {
+    return (percent * 4095) / 100;
+}
+```
+
+---
+
+## WAVE GENERATION LOOKUP TABLES
+
+### Pre-calculated Sine Wave (256 samples):
+```c
+const uint16_t sine_wave_256[256] = {
+    2048, 2098, 2148, 2198, 2248, 2298, 2348, 2398,
+    2447, 2496, 2545, 2594, 2642, 2690, 2737, 2784,
+    2831, 2877, 2923, 2968, 3013, 3057, 3100, 3143,
+    3185, 3226, 3267, 3307, 3346, 3385, 3423, 3459,
+    3495, 3530, 3565, 3598, 3630, 3662, 3692, 3722,
+    3750, 3777, 3804, 3829, 3853, 3876, 3898, 3919,
+    3939, 3958, 3975, 3992, 4007, 4021, 4034, 4045,
+    4056, 4065, 4073, 4080, 4085, 4089, 4093, 4094,
+    4095, 4094, 4093, 4089, 4085, 4080, 4073, 4065,
+    4056, 4045, 4034, 4021, 4007, 3992, 3975, 3958,
+    3939, 3919, 3898, 3876, 3853, 3829, 3804, 3777,
+    3750, 3722, 3692, 3662, 3630, 3598, 3565, 3530,
+    3495, 3459, 3423, 3385, 3346, 3307, 3267, 3226,
+    3185, 3143, 3100, 3057, 3013, 2968, 2923, 2877,
+    2831, 2784, 2737, 2690, 2642, 2594, 2545, 2496,
+    2447, 2398, 2348, 2298, 2248, 2198, 2148, 2098,
+    2048, 1998, 1948, 1898, 1848, 1798, 1748, 1698,
+    1649, 1600, 1551, 1502, 1454, 1406, 1359, 1312,
+    1265, 1219, 1173, 1128, 1083, 1039, 996, 953,
+    911, 870, 829, 789, 750, 711, 673, 637,
+    601, 566, 531, 498, 466, 434, 404, 374,
+    346, 319, 292, 267, 243, 220, 198, 177,
+    157, 138, 121, 104, 89, 75, 62, 51,
+    40, 31, 23, 16, 11, 7, 3, 2,
+    1, 2, 3, 7, 11, 16, 23, 31,
+    40, 51, 62, 75, 89, 104, 121, 138,
+    157, 177, 198, 220, 243, 267, 292, 319,
+    346, 374, 404, 434, 466, 498, 531, 566,
+    601, 637, 673, 711, 750, 789, 829, 870,
+    911, 953, 996, 1039, 1083, 1128, 1173, 1219,
+    1265, 1312, 1359, 1406, 1454, 1502, 1551, 1600,
+    1649, 1698, 1748, 1798, 1848, 1898, 1948, 1998
+};
+
+void Play_Sine_From_Table(void) {
+    for (uint16_t i = 0; i < 256; i++) {
+        DAC_SetValue(sine_wave_256[i]);
+        HAL_Delay(1);  // Adjust for frequency
+    }
+}
+```
+
+### Sawtooth Wave Table:
+```c
+const uint16_t sawtooth_256[256];
+
+void Generate_Sawtooth_Table(void) {
+    for (uint16_t i = 0; i < 256; i++) {
+        sawtooth_256[i] = (i * 4095) / 255;
+    }
+}
+```
+
+### Triangle Wave Table:
+```c
+const uint16_t triangle_256[256];
+
+void Generate_Triangle_Table(void) {
+    for (uint16_t i = 0; i < 128; i++) {
+        triangle_256[i] = (i * 4095) / 127;  // Rising
+        triangle_256[255-i] = (i * 4095) / 127;  // Falling
+    }
+}
+```
+
+---
+
+## EXTERNAL AMPLIFIER CIRCUITS
+
+### Simple Buffer:
+```
+PA4 (DAC) ---[100Ω]---+--- Op-Amp Non-Inverting Input
+                      |
+                    [10nF]
+                      |
+                     GND
+```
+
+### Voltage Amplifier (2x gain):
+```
+PA4 (DAC) ----[10kΩ]---- Op-Amp Inverting Input
+                              |
+                           [10kΩ]
+                              |
+                         Op-Amp Output
+```
+
+### Current Output:
+```
+PA4 (DAC) --- Op-Amp --- [Load] --- GND
+              (Voltage to Current Converter)
+```
+
+---
+
+## DAC WITH ADC FEEDBACK
+
+Create closed-loop voltage control:
+
+```c
+void Calibrate_DAC_Output(void) {
+    float target_voltage = 2.5f;
+    uint16_t dac_value = Voltage_To_DAC_Value(target_voltage);
+    
+    DAC_SetValue(dac_value);
+    HAL_Delay(10);  // Let it settle
+    
+    // Read actual output with ADC
+    uint16_t adc_reading = ADC_Read_Channel(ADC_CHANNEL_5);
+    float actual_voltage = ADC_To_Voltage(adc_reading);
+    
+    // Adjust if needed
+    float error = target_voltage - actual_voltage;
+    if (fabs(error) > 0.01f) {
+        dac_value += (uint16_t)((error / 3.3f) * 4095.0f);
+        DAC_SetValue(dac_value);
+    }
+}
+```
+
+---
+
+## DUAL FUNCTION: DAC + ADC
+
+PA4 can be used for DAC or ADC, but not simultaneously. However, you can switch between them:
+
+```c
+void Switch_To_DAC_Mode(void) {
+    // Deinitialize ADC on PA4
+    HAL_ADC_Stop(&hadc1);
+    
+    // Reinitialize as DAC
+    MX_DAC_Init();
+}
+
+void Switch_To_ADC_Mode(void) {
+    // Deinitialize DAC
+    HAL_DAC_Stop(&hdac, DAC_CHANNEL_1);
+    HAL_DAC_DeInit(&hdac);
+    
+    // Reinitialize as ADC
+    // Configure PA4 for ADC_IN4
+}
+```
+
+---
+
+## TROUBLESHOOTING
+
+1. **No output voltage**:
+   - Check if DAC channel is started
+   - Verify GPIO configured as analog
+   - Ensure DAC clock is enabled
+   - Check VDDA power supply
+
+2. **Output voltage incorrect**:
+   - Verify VDDA is exactly 3.3V
+   - Check load impedance (should be > 5kΩ with buffer)
+   - Calibrate using known reference
+   - Check for offset error
+
+3. **Noisy output**:
+   - Add 100nF capacitor on PA4
+   - Use output buffer (enable it)
+   - Check VDDA filtering
+   - Separate analog/digital grounds
+
+4. **Cannot drive load**:
+   - Output buffer disabled (enable it)
+   - Load impedance too low (< 5kΩ)
+   - Add external op-amp buffer
+   - Use voltage follower circuit
+
+5. **Distorted waveform**:
+   - Output buffer slew rate limit
+   - Load capacitance too high
+   - Frequency too high for settling time
+   - Use DMA for faster updates
+
+---
+
+## DAC LIMITATIONS
+
+1. **Output current**: Max ~20 mA (with buffer enabled)
+2. **Load impedance**: Minimum ~5 kΩ (with buffer)
+3. **Bandwidth**: ~1 MHz maximum
+4. **Accuracy**: ±10 mV offset typical
+5. **Single channel**: Only PA4 available for DAC
+
+---
+
+## PERFORMANCE OPTIMIZATION
+
+### For High-Speed Waveforms:
+1. Use DMA for data transfer
+2. Use timer-triggered updates
+3. Pre-calculate waveform tables
+4. Minimize interrupt overhead
+5. Use continuous conversion mode
+
+### For High Accuracy:
+1. Enable output buffer
+2. Use low impedance load (> 10kΩ)
+3. Add external RC filter
+4. Calibrate at known voltage
+5. Temperature compensation if needed
+
+### For Low Noise:
+1. Filter VDDA supply (LC filter)
+2. Add 100nF bypass capacitor
+3. Use separate analog ground plane
+4. Shield DAC output trace
+5. Keep digital signals away
+
+---
+
+## PRACTICAL APPLICATIONS
+
+**Signal Generation:**
+- Function generator (sine, square, triangle)
+- Audio tone generation
+- Test signal generation
+- Sweep generator
+- Arbitrary waveform generator
+
+**Control Systems:**
+- Voltage reference generation
+- Bias voltage generation
+- Motor control (analog speed control)
+- Servo control (alternative to PWM)
+- LED brightness control
+
+**Analog Interfacing:**
+- Digital potentiometer replacement
+- Programmable voltage source
+- Offset voltage adjustment
+- Analog calibration
+- Sensor excitation voltage
+
+---
+
+## DAC VS PWM COMPARISON
+
+| Feature | DAC | PWM |
+|---------|-----|-----|
+| Output | True analog | Pulse train |
+| Resolution | 12-bit (4096 steps) | Limited by timer |
+| Frequency | Up to 1 MHz | Up to system clock |
+| Filtering | Optional | Required for DC |
+| Pins available | 1 (PA4) | Many timer pins |
+| CPU load | Low | Very low |
+| Best for | Precise analog | Motor control, LEDs |
+
+**Use DAC when**: Need true analog output, audio generation, precision voltage reference
+
+**Use PWM when**: Motor control, LED dimming, digital servo control
+
+---
+
+## NOTES
+
+1. **PA4 is the only DAC pin** on STM32F051C6
+2. Cannot use PA4 for DAC and ADC simultaneously
+3. Enable output buffer for most applications
+4. Maximum output current: ~20 mA
+5. For audio, use minimum 8 kHz sample rate
+6. DMA recommended for waveform generation
+7. Add external op-amp for high current loads
+8. Keep DAC traces short and away from digital signals
+
+---
+
+## WAVEFORM FREQUENCY CALCULATIONS
+
+```c
+// For software-generated waveforms:
+// Frequency = 1 / (samples × delay_per_sample)
+
+// Example with 256 samples, 1ms delay:
+// Frequency = 1 / (256 × 0.001) = 3.9 Hz
+
+// For timer-triggered DMA:
+// Frequency = Timer_Update_Rate / Number_of_Samples
+
+// Example: 10 kHz timer, 100 samples:
+// Frequency = 10000 / 100 = 100 Hz
+```
+
+---
+
+## RECOMMENDED DAC USAGE FOR YOUR BOARD
+
+Since PA4 is your **only available DAC pin** and it's currently free:
+
+✅ **Best Uses:**
+1. Audio tone/waveform generation
+2. Analog voltage reference (0-3.3V)
+3. Function generator for testing
+4. Analog control signals
+5. Sensor excitation voltage
+
+⚠️ **Remember:**
+- You lose ADC_IN4 if using DAC on PA4
+- Consider using PWM on other pins if you need both analog out and ADC on PA4
+- External op-amp recommended for driving loads < 5kΩ
