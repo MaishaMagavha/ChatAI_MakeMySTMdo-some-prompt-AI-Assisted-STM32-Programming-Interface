@@ -1,0 +1,1365 @@
+[
+    {
+        "peripheral": "ADC_IN0",
+        "pin": "PA0",
+        "function_type": "ADC Input",
+        "alternate_function": "Analog",
+        "notes": "Free - Can be used for button or analog input"
+    },
+    {
+        "peripheral": "COMP1_INM",
+        "pin": "PA0",
+        "function_type": "Comparator Input",
+        "alternate_function": "Analog"
+    },
+    {
+        "peripheral": "TIM2_CH1_ETR",
+        "pin": "PA0",
+        "function_type": "Timer Channel/External Trigger",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TSC_G1_IO1",
+        "pin": "PA0",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "USART2_CTS",
+        "pin": "PA0",
+        "function_type": "UART Flow Control",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PA0",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "ADC_IN1",
+        "pin": "PA1",
+        "function_type": "ADC Input",
+        "alternate_function": "Analog",
+        "notes": "Free - Can be used for button or analog input"
+    },
+    {
+        "peripheral": "TIM2_CH2",
+        "pin": "PA1",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TIM15_CH1N",
+        "pin": "PA1",
+        "function_type": "Timer Complementary Channel",
+        "alternate_function": "AF5"
+    },
+    {
+        "peripheral": "TSC_G1_IO2",
+        "pin": "PA1",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "USART2_RTS_DE",
+        "pin": "PA1",
+        "function_type": "UART Flow Control/Driver Enable",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "EVENTOUT",
+        "pin": "PB9",
+        "function_type": "Event Output",
+        "alternate_function": "AF6"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PB9",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "CEC",
+        "pin": "PB10",
+        "function_type": "Consumer Electronics Control",
+        "alternate_function": "AF0",
+        "notes": "Free - Available for use"
+    },
+    {
+        "peripheral": "TSC_SYNC",
+        "pin": "PB10",
+        "function_type": "Touch Sensing Sync",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "EVENTOUT",
+        "pin": "PB10",
+        "function_type": "Event Output",
+        "alternate_function": "AF6"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PB10",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "TSC_G6_IO1",
+        "pin": "PB11",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3",
+        "notes": "Free - Available for use"
+    },
+    {
+        "peripheral": "TIM2_CH4",
+        "pin": "PB11",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "EVENTOUT",
+        "pin": "PB11",
+        "function_type": "Event Output",
+        "alternate_function": "AF6"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PB11",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "TSC_G6_IO2",
+        "pin": "PB12",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3",
+        "notes": "Free - Available for use"
+    },
+    {
+        "peripheral": "TIM1_BKIN",
+        "pin": "PB12",
+        "function_type": "Timer Break Input",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "EVENTOUT",
+        "pin": "PB12",
+        "function_type": "Event Output",
+        "alternate_function": "AF6"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PB12",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "TSC_G6_IO3",
+        "pin": "PB13",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3",
+        "notes": "Free - Good for PWM"
+    },
+    {
+        "peripheral": "TIM1_CH1N",
+        "pin": "PB13",
+        "function_type": "Timer Complementary Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PB13",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "TSC_G6_IO4",
+        "pin": "PB14",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3",
+        "notes": "Free - Good for PWM"
+    },
+    {
+        "peripheral": "TIM1_CH2N",
+        "pin": "PB14",
+        "function_type": "Timer Complementary Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TIM15_CH1",
+        "pin": "PB14",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PB14",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "RTC_REFIN",
+        "pin": "PB15",
+        "function_type": "RTC Reference Input",
+        "alternate_function": "AF0",
+        "notes": "Free - Good for PWM"
+    },
+    {
+        "peripheral": "TIM1_CH3N",
+        "pin": "PB15",
+        "function_type": "Timer Complementary Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TIM15_CH1N",
+        "pin": "PB15",
+        "function_type": "Timer Complementary Channel",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "TIM15_CH2",
+        "pin": "PB15",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PB15",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "RTC_OUT_ALARM",
+        "pin": "PC13",
+        "function_type": "RTC Alarm Output",
+        "alternate_function": "RTC",
+        "notes": "Free - Often used for onboard LED"
+    },
+    {
+        "peripheral": "RTC_OUT_CALIB",
+        "pin": "PC13",
+        "function_type": "RTC Calibration Output",
+        "alternate_function": "RTC"
+    },
+    {
+        "peripheral": "RTC_TAMP1",
+        "pin": "PC13",
+        "function_type": "RTC Tamper Input",
+        "alternate_function": "RTC"
+    },
+    {
+        "peripheral": "RTC_TS",
+        "pin": "PC13",
+        "function_type": "RTC Timestamp",
+        "alternate_function": "RTC"
+    },
+    {
+        "peripheral": "WKUP2",
+        "pin": "PC13",
+        "function_type": "System Wakeup",
+        "alternate_function": "System"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PC13",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "OSC32_IN",
+        "pin": "PC14",
+        "function_type": "32kHz Crystal Input",
+        "alternate_function": "RCC",
+        "notes": "Free - Can be GPIO or 32kHz crystal"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PC14",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "OSC32_OUT",
+        "pin": "PC15",
+        "function_type": "32kHz Crystal Output",
+        "alternate_function": "RCC",
+        "notes": "Free - Can be GPIO or 32kHz crystal"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PC15",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "OSC_IN",
+        "pin": "PF0",
+        "function_type": "External Oscillator Input",
+        "alternate_function": "RCC",
+        "notes": "Free - Can be GPIO or external crystal"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PF0",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "OSC_OUT",
+        "pin": "PF1",
+        "function_type": "External Oscillator Output",
+        "alternate_function": "RCC",
+        "notes": "Free - Can be GPIO or external crystal"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PF1",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PF6",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO",
+        "notes": "Free - General purpose I/O only"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PF7",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO",
+        "notes": "Free - General purpose I/O only"
+    },
+    {
+        "peripheral": "VBAT",
+        "pin": "VBAT",
+        "function_type": "Power",
+        "notes": "Battery backup for RTC"
+    },
+    {
+        "peripheral": "VDD",
+        "pin": "VDD",
+        "function_type": "Power",
+        "notes": "Digital power supply (1.8V to 3.6V)"
+    },
+    {
+        "peripheral": "VDDA",
+        "pin": "VDDA",
+        "function_type": "Power",
+        "notes": "Analog power supply (must equal VDD)"
+    },
+    {
+        "peripheral": "VSS",
+        "pin": "VSS",
+        "function_type": "Ground",
+        "notes": "Ground"
+    },
+    {
+        "peripheral": "VSSA",
+        "pin": "VSSA",
+        "function_type": "Ground",
+        "notes": "Analog ground"
+    },
+    {
+        "peripheral": "NRST",
+        "pin": "NRST",
+        "function_type": "Reset",
+        "notes": "Reset input (active low)"
+    },
+    {
+        "peripheral": "BOOT0",
+        "pin": "BOOT0",
+        "function_type": "Boot Mode",
+        "notes": "Boot mode selection"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PA1",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "ADC_IN2",
+        "pin": "PA2",
+        "function_type": "ADC Input",
+        "alternate_function": "Analog",
+        "notes": "Free - Can be used for button or analog input"
+    },
+    {
+        "peripheral": "COMP2_INM",
+        "pin": "PA2",
+        "function_type": "Comparator Input",
+        "alternate_function": "Analog"
+    },
+    {
+        "peripheral": "TIM2_CH3",
+        "pin": "PA2",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TIM15_CH1",
+        "pin": "PA2",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF0"
+    },
+    {
+        "peripheral": "TSC_G1_IO3",
+        "pin": "PA2",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "USART2_TX",
+        "pin": "PA2",
+        "function_type": "UART Transmit",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PA2",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "ADC_IN3",
+        "pin": "PA3",
+        "function_type": "ADC Input",
+        "alternate_function": "Analog",
+        "notes": "Free - Can be used for button or analog input"
+    },
+    {
+        "peripheral": "COMP2_INP",
+        "pin": "PA3",
+        "function_type": "Comparator Input",
+        "alternate_function": "Analog"
+    },
+    {
+        "peripheral": "TIM2_CH4",
+        "pin": "PA3",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TIM15_CH2",
+        "pin": "PA3",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF0"
+    },
+    {
+        "peripheral": "TSC_G1_IO4",
+        "pin": "PA3",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "USART2_RX",
+        "pin": "PA3",
+        "function_type": "UART Receive",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PA3",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "ADC_IN4",
+        "pin": "PA4",
+        "function_type": "ADC Input",
+        "alternate_function": "Analog",
+        "notes": "Free - Best pin for ADC (no conflicts)"
+    },
+    {
+        "peripheral": "COMP1_INM",
+        "pin": "PA4",
+        "function_type": "Comparator Input",
+        "alternate_function": "Analog"
+    },
+    {
+        "peripheral": "COMP2_INM",
+        "pin": "PA4",
+        "function_type": "Comparator Input",
+        "alternate_function": "Analog"
+    },
+    {
+        "peripheral": "DAC_OUT1",
+        "pin": "PA4",
+        "function_type": "DAC Output",
+        "alternate_function": "Analog",
+        "notes": "Only DAC pin available"
+    },
+    {
+        "peripheral": "SPI1_NSS",
+        "pin": "PA4",
+        "function_type": "SPI Chip Select",
+        "alternate_function": "AF0"
+    },
+    {
+        "peripheral": "TIM14_CH1",
+        "pin": "PA4",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF4"
+    },
+    {
+        "peripheral": "TSC_G2_IO1",
+        "pin": "PA4",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "USART2_CK",
+        "pin": "PA4",
+        "function_type": "UART Clock",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PA4",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "ADC_IN5",
+        "pin": "PA5",
+        "function_type": "ADC Input",
+        "alternate_function": "Analog",
+        "notes": "Used by SPI1_SCK - Conflict!"
+    },
+    {
+        "peripheral": "CEC",
+        "pin": "PA5",
+        "function_type": "Consumer Electronics Control",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "COMP1_INM",
+        "pin": "PA5",
+        "function_type": "Comparator Input",
+        "alternate_function": "Analog"
+    },
+    {
+        "peripheral": "COMP2_INM",
+        "pin": "PA5",
+        "function_type": "Comparator Input",
+        "alternate_function": "Analog"
+    },
+    {
+        "peripheral": "SPI1_SCK",
+        "pin": "PA5",
+        "function_type": "SPI Clock",
+        "alternate_function": "AF0",
+        "notes": "Configured in .ioc"
+    },
+    {
+        "peripheral": "TIM2_CH1_ETR",
+        "pin": "PA5",
+        "function_type": "Timer Channel/External Trigger",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TSC_G2_IO2",
+        "pin": "PA5",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PA5",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "ADC_IN6",
+        "pin": "PA6",
+        "function_type": "ADC Input",
+        "alternate_function": "Analog",
+        "notes": "Used by SPI1_MISO - Conflict!"
+    },
+    {
+        "peripheral": "COMP1_OUT",
+        "pin": "PA6",
+        "function_type": "Comparator Output",
+        "alternate_function": "AF7"
+    },
+    {
+        "peripheral": "SPI1_MISO",
+        "pin": "PA6",
+        "function_type": "SPI Master In Slave Out",
+        "alternate_function": "AF0",
+        "notes": "Configured in .ioc"
+    },
+    {
+        "peripheral": "TIM16_CH1",
+        "pin": "PA6",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF5"
+    },
+    {
+        "peripheral": "TIM1_BKIN",
+        "pin": "PA6",
+        "function_type": "Timer Break Input",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TIM3_CH1",
+        "pin": "PA6",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "TSC_G2_IO3",
+        "pin": "PA6",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "EVENTOUT",
+        "pin": "PA6",
+        "function_type": "Event Output",
+        "alternate_function": "AF6"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PA6",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "ADC_IN7",
+        "pin": "PA7",
+        "function_type": "ADC Input",
+        "alternate_function": "Analog",
+        "notes": "Used by SPI1_MOSI - Conflict!"
+    },
+    {
+        "peripheral": "COMP2_OUT",
+        "pin": "PA7",
+        "function_type": "Comparator Output",
+        "alternate_function": "AF7"
+    },
+    {
+        "peripheral": "SPI1_MOSI",
+        "pin": "PA7",
+        "function_type": "SPI Master Out Slave In",
+        "alternate_function": "AF0",
+        "notes": "Configured in .ioc"
+    },
+    {
+        "peripheral": "TIM14_CH1",
+        "pin": "PA7",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF4"
+    },
+    {
+        "peripheral": "TIM17_CH1",
+        "pin": "PA7",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF5"
+    },
+    {
+        "peripheral": "TIM3_CH2",
+        "pin": "PA7",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "TSC_G2_IO4",
+        "pin": "PA7",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "EVENTOUT",
+        "pin": "PA7",
+        "function_type": "Event Output",
+        "alternate_function": "AF6"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PA7",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "RCC_MCO",
+        "pin": "PA8",
+        "function_type": "Microcontroller Clock Output",
+        "alternate_function": "AF0",
+        "notes": "Free - Good for PWM"
+    },
+    {
+        "peripheral": "TIM1_CH1",
+        "pin": "PA8",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "USART1_CK",
+        "pin": "PA8",
+        "function_type": "UART Clock",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "EVENTOUT",
+        "pin": "PA8",
+        "function_type": "Event Output",
+        "alternate_function": "AF6"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PA8",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "TIM15_BKIN",
+        "pin": "PA9",
+        "function_type": "Timer Break Input",
+        "alternate_function": "AF0"
+    },
+    {
+        "peripheral": "TIM1_CH2",
+        "pin": "PA9",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TSC_G4_IO1",
+        "pin": "PA9",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "USART1_TX",
+        "pin": "PA9",
+        "function_type": "UART Transmit",
+        "alternate_function": "AF1",
+        "notes": "Configured in .ioc"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PA9",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "TIM17_BKIN",
+        "pin": "PA10",
+        "function_type": "Timer Break Input",
+        "alternate_function": "AF0"
+    },
+    {
+        "peripheral": "TIM1_CH3",
+        "pin": "PA10",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TSC_G4_IO2",
+        "pin": "PA10",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "USART1_RX",
+        "pin": "PA10",
+        "function_type": "UART Receive",
+        "alternate_function": "AF1",
+        "notes": "Configured in .ioc"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PA10",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "COMP1_OUT",
+        "pin": "PA11",
+        "function_type": "Comparator Output",
+        "alternate_function": "AF7",
+        "notes": "Free - Available for use"
+    },
+    {
+        "peripheral": "TIM1_CH4",
+        "pin": "PA11",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TSC_G4_IO3",
+        "pin": "PA11",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "USART1_CTS",
+        "pin": "PA11",
+        "function_type": "UART Flow Control",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "EVENTOUT",
+        "pin": "PA11",
+        "function_type": "Event Output",
+        "alternate_function": "AF6"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PA11",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "COMP2_OUT",
+        "pin": "PA12",
+        "function_type": "Comparator Output",
+        "alternate_function": "AF7",
+        "notes": "Free - Available for use"
+    },
+    {
+        "peripheral": "TIM1_ETR",
+        "pin": "PA12",
+        "function_type": "Timer External Trigger",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TSC_G4_IO4",
+        "pin": "PA12",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "USART1_RTS_DE",
+        "pin": "PA12",
+        "function_type": "UART Flow Control/Driver Enable",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "EVENTOUT",
+        "pin": "PA12",
+        "function_type": "Event Output",
+        "alternate_function": "AF6"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PA12",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "IR_OUT",
+        "pin": "PA13",
+        "function_type": "Infrared Output",
+        "alternate_function": "AF1",
+        "notes": "SWDIO - Keep for debugging!"
+    },
+    {
+        "peripheral": "SWDIO",
+        "pin": "PA13",
+        "function_type": "Debug Data I/O",
+        "alternate_function": "AF0",
+        "notes": "Reserved for debugging - Do not use!"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PA13",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "SWCLK",
+        "pin": "PA14",
+        "function_type": "Debug Clock",
+        "alternate_function": "AF0",
+        "notes": "Reserved for debugging - Do not use!"
+    },
+    {
+        "peripheral": "USART2_TX",
+        "pin": "PA14",
+        "function_type": "UART Transmit",
+        "alternate_function": "AF1",
+        "notes": "Loses debugging if used for UART"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PA14",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "SPI1_NSS",
+        "pin": "PA15",
+        "function_type": "SPI Chip Select",
+        "alternate_function": "AF0",
+        "notes": "Free - Available for use"
+    },
+    {
+        "peripheral": "TIM2_CH1_ETR",
+        "pin": "PA15",
+        "function_type": "Timer Channel/External Trigger",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "USART2_RX",
+        "pin": "PA15",
+        "function_type": "UART Receive",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "EVENTOUT",
+        "pin": "PA15",
+        "function_type": "Event Output",
+        "alternate_function": "AF6"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PA15",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "ADC_IN8",
+        "pin": "PB0",
+        "function_type": "ADC Input",
+        "alternate_function": "Analog",
+        "notes": "Used by LED0 - Conflict!"
+    },
+    {
+        "peripheral": "TIM1_CH2N",
+        "pin": "PB0",
+        "function_type": "Timer Complementary Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TIM3_CH3",
+        "pin": "PB0",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "TSC_G3_IO2",
+        "pin": "PB0",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "LED0",
+        "pin": "PB0",
+        "function_type": "GPIO Output",
+        "alternate_function": "GPIO",
+        "notes": "Configured in .ioc as LED"
+    },
+    {
+        "peripheral": "EVENTOUT",
+        "pin": "PB0",
+        "function_type": "Event Output",
+        "alternate_function": "AF6"
+    },
+    {
+        "peripheral": "ADC_IN9",
+        "pin": "PB1",
+        "function_type": "ADC Input",
+        "alternate_function": "Analog",
+        "notes": "Used by LED1 - Conflict!"
+    },
+    {
+        "peripheral": "TIM14_CH1",
+        "pin": "PB1",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF0"
+    },
+    {
+        "peripheral": "TIM1_CH3N",
+        "pin": "PB1",
+        "function_type": "Timer Complementary Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TIM3_CH4",
+        "pin": "PB1",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "TSC_G3_IO3",
+        "pin": "PB1",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "LED1",
+        "pin": "PB1",
+        "function_type": "GPIO Output",
+        "alternate_function": "GPIO",
+        "notes": "Configured in .ioc as LED"
+    },
+    {
+        "peripheral": "TSC_G3_IO4",
+        "pin": "PB2",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3",
+        "notes": "Used by LED2"
+    },
+    {
+        "peripheral": "LED2",
+        "pin": "PB2",
+        "function_type": "GPIO Output",
+        "alternate_function": "GPIO",
+        "notes": "Configured in .ioc as LED"
+    },
+    {
+        "peripheral": "SPI1_SCK",
+        "pin": "PB3",
+        "function_type": "SPI Clock",
+        "alternate_function": "AF0",
+        "notes": "Used by LED3 - Alternative to PA5"
+    },
+    {
+        "peripheral": "TIM2_CH2",
+        "pin": "PB3",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TSC_G5_IO1",
+        "pin": "PB3",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "LED3",
+        "pin": "PB3",
+        "function_type": "GPIO Output",
+        "alternate_function": "GPIO",
+        "notes": "Configured in .ioc as LED"
+    },
+    {
+        "peripheral": "EVENTOUT",
+        "pin": "PB3",
+        "function_type": "Event Output",
+        "alternate_function": "AF6"
+    },
+    {
+        "peripheral": "SPI1_MISO",
+        "pin": "PB4",
+        "function_type": "SPI Master In Slave Out",
+        "alternate_function": "AF0",
+        "notes": "Used by LED4 - Alternative to PA6"
+    },
+    {
+        "peripheral": "TIM17_BKIN",
+        "pin": "PB4",
+        "function_type": "Timer Break Input",
+        "alternate_function": "AF5"
+    },
+    {
+        "peripheral": "TIM3_CH1",
+        "pin": "PB4",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "TSC_G5_IO2",
+        "pin": "PB4",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "LED4",
+        "pin": "PB4",
+        "function_type": "GPIO Output",
+        "alternate_function": "GPIO",
+        "notes": "Configured in .ioc as LED"
+    },
+    {
+        "peripheral": "EVENTOUT",
+        "pin": "PB4",
+        "function_type": "Event Output",
+        "alternate_function": "AF6"
+    },
+    {
+        "peripheral": "I2C1_SMBA",
+        "pin": "PB5",
+        "function_type": "I2C SMBus Alert",
+        "alternate_function": "AF3",
+        "notes": "Used by LED5"
+    },
+    {
+        "peripheral": "SPI1_MOSI",
+        "pin": "PB5",
+        "function_type": "SPI Master Out Slave In",
+        "alternate_function": "AF0"
+    },
+    {
+        "peripheral": "TIM16_BKIN",
+        "pin": "PB5",
+        "function_type": "Timer Break Input",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TIM3_CH2",
+        "pin": "PB5",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "LED5",
+        "pin": "PB5",
+        "function_type": "GPIO Output",
+        "alternate_function": "GPIO",
+        "notes": "Configured in .ioc as LED"
+    },
+    {
+        "peripheral": "I2C1_SCL",
+        "pin": "PB6",
+        "function_type": "I2C Clock",
+        "alternate_function": "AF1",
+        "notes": "Used by LED6 - Alternative to PB8"
+    },
+    {
+        "peripheral": "TIM16_CH1N",
+        "pin": "PB6",
+        "function_type": "Timer Complementary Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TSC_G5_IO3",
+        "pin": "PB6",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "USART1_TX",
+        "pin": "PB6",
+        "function_type": "UART Transmit",
+        "alternate_function": "AF0"
+    },
+    {
+        "peripheral": "LED6",
+        "pin": "PB6",
+        "function_type": "GPIO Output",
+        "alternate_function": "GPIO",
+        "notes": "Configured in .ioc as LED"
+    },
+    {
+        "peripheral": "I2C1_SDA",
+        "pin": "PB7",
+        "function_type": "I2C Data",
+        "alternate_function": "AF1",
+        "notes": "Used by LED7 - Alternative to PB9"
+    },
+    {
+        "peripheral": "TIM17_CH1N",
+        "pin": "PB7",
+        "function_type": "Timer Complementary Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TSC_G5_IO4",
+        "pin": "PB7",
+        "function_type": "Touch Sensing",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "USART1_RX",
+        "pin": "PB7",
+        "function_type": "UART Receive",
+        "alternate_function": "AF0"
+    },
+    {
+        "peripheral": "LED7",
+        "pin": "PB7",
+        "function_type": "GPIO Output",
+        "alternate_function": "GPIO",
+        "notes": "Configured in .ioc as LED"
+    },
+    {
+        "peripheral": "CEC",
+        "pin": "PB8",
+        "function_type": "Consumer Electronics Control",
+        "alternate_function": "AF0"
+    },
+    {
+        "peripheral": "I2C1_SCL",
+        "pin": "PB8",
+        "function_type": "I2C Clock",
+        "alternate_function": "AF1",
+        "notes": "Configured in .ioc"
+    },
+    {
+        "peripheral": "TIM16_CH1",
+        "pin": "PB8",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "TSC_SYNC",
+        "pin": "PB8",
+        "function_type": "Touch Sensing Sync",
+        "alternate_function": "AF3"
+    },
+    {
+        "peripheral": "GPIO",
+        "pin": "PB8",
+        "function_type": "GPIO",
+        "alternate_function": "GPIO"
+    },
+    {
+        "peripheral": "I2C1_SDA",
+        "pin": "PB9",
+        "function_type": "I2C Data",
+        "alternate_function": "AF1",
+        "notes": "Configured in .ioc"
+    },
+    {
+        "peripheral": "IR_OUT",
+        "pin": "PB9",
+        "function_type": "Infrared Output",
+        "alternate_function": "AF0"
+    },
+    {
+        "peripheral": "TIM17_CH1",
+        "pin": "PB9",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "ADC_IN0",
+        "pin": "PA0",
+        "function_type": "ADC Input",
+        "alternate_function": "Analog"
+    },
+    {
+        "peripheral": "BUTTON_SW0",
+        "pin": "PA0",
+        "function_type": "GPIO Input",
+        "alternate_function": "GPIO",
+        "notes": "Dedicated to Push Button SW0. Do not use alternate functions if button functionality is required."
+    },
+    {
+        "peripheral": "TIM2_CH1_ETR",
+        "pin": "PA0",
+        "function_type": "Timer Channel/External Trigger",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "USART2_CTS",
+        "pin": "PA0",
+        "function_type": "UART Flow Control",
+        "alternate_function": "AF1"
+    },
+    {
+        "peripheral": "ADC_IN1",
+        "pin": "PA1",
+        "function_type": "ADC Input",
+        "alternate_function": "Analog"
+    },
+    {
+        "peripheral": "BUTTON_SW1",
+        "pin": "PA1",
+        "function_type": "GPIO Input",
+        "alternate_function": "GPIO",
+        "notes": "Likely dedicated to Push Button SW1 (assuming board configuration)."
+    },
+    {
+        "peripheral": "LED_0",
+        "pin": "PB0",
+        "function_type": "GPIO Output",
+        "alternate_function": "GPIO",
+        "notes": "Dedicated to LED on the board. Default state is GPIO."
+    },
+    {
+        "peripheral": "LED_1",
+        "pin": "PB1",
+        "function_type": "GPIO Output",
+        "alternate_function": "GPIO",
+        "notes": "Dedicated to LED on the board. Default state is GPIO."
+    },
+    {
+        "peripheral": "LED_2",
+        "pin": "PB2",
+        "function_type": "GPIO Output",
+        "alternate_function": "GPIO",
+        "notes": "Dedicated to LED on the board. Default state is GPIO."
+    },
+    {
+        "peripheral": "LED_3",
+        "pin": "PB3",
+        "function_type": "GPIO Output",
+        "alternate_function": "GPIO",
+        "notes": "Dedicated to LED on the board. Default state is GPIO."
+    },
+    {
+        "peripheral": "LED_4",
+        "pin": "PB4",
+        "function_type": "GPIO Output",
+        "alternate_function": "GPIO",
+        "notes": "Dedicated to LED on the board. Default state is GPIO."
+    },
+    {
+        "peripheral": "LED_5",
+        "pin": "PB5",
+        "function_type": "GPIO Output",
+        "alternate_function": "GPIO",
+        "notes": "Dedicated to LED on the board. Default state is GPIO."
+    },
+    {
+        "peripheral": "LED_6",
+        "pin": "PB6",
+        "function_type": "GPIO Output",
+        "alternate_function": "GPIO",
+        "notes": "Dedicated to LED on the board. Conflict: Also supports USART1_TX (AF7)."
+    },
+    {
+        "peripheral": "USART1_TX",
+        "pin": "PB6",
+        "function_type": "UART Transmit",
+        "alternate_function": "AF7",
+        "notes": "Conflict: This pin is also tied to an LED."
+    },
+    {
+        "peripheral": "LED_7",
+        "pin": "PB7",
+        "function_type": "GPIO Output",
+        "alternate_function": "GPIO",
+        "notes": "Dedicated to LED on the board. Conflict: Also supports USART1_RX (AF7)."
+    },
+    {
+        "peripheral": "USART1_RX",
+        "pin": "PB7",
+        "function_type": "UART Receive",
+        "alternate_function": "AF7",
+        "notes": "Conflict: This pin is also tied to an LED."
+    },
+    {
+        "peripheral": "I2C1_SCL",
+        "pin": "PB8",
+        "function_type": "I2C Clock",
+        "alternate_function": "AF4",
+        "notes": "I2C Default Clock Pin. AF4 is the corrected Alternate Function."
+    },
+    {
+        "peripheral": "TIM16_CH1",
+        "pin": "PB8",
+        "function_type": "Timer Channel",
+        "alternate_function": "AF2"
+    },
+    {
+        "peripheral": "I2C1_SDA",
+        "pin": "PB9",
+        "function_type": "I2C Data",
+        "alternate_function": "AF4",
+        "notes": "I2C Default Data Pin. AF4 is the corrected Alternate Function."
+    },
+    {
+        "peripheral": "CAN1_TX",
+        "pin": "PB9",
+        "function_type": "CAN Transmit",
+        "alternate_function": "AF9"
+    }
+]

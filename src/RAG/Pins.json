@@ -1,0 +1,314 @@
+[
+  {
+    "pin": "PB0",
+    "functions": ["GPIO_OUTPUT"],
+    "aliases": ["LED0"],
+    "category": "LED",
+    "description": "LED0 output pin on port B",
+    "search_tags": ["pb0", "led0", "led", "light", "output", "portb", "pin0", "indicator"]
+  },
+  {
+    "pin": "PB1",
+    "functions": ["GPIO_OUTPUT"],
+    "aliases": ["LED1"],
+    "category": "LED",
+    "description": "LED1 output pin on port B",
+    "search_tags": ["pb1", "led1", "led", "light", "output", "portb", "pin1", "indicator"]
+  },
+  {
+    "pin": "PB2",
+    "functions": ["GPIO_OUTPUT"],
+    "aliases": ["LED2"],
+    "category": "LED",
+    "description": "LED2 output pin on port B",
+    "search_tags": ["pb2", "led2", "led", "light", "output", "portb", "pin2", "indicator"]
+  },
+  {
+    "pin": "PB3",
+    "functions": ["GPIO_OUTPUT"],
+    "aliases": ["LED3"],
+    "category": "LED",
+    "description": "LED3 output pin on port B",
+    "search_tags": ["pb3", "led3", "led", "light", "output", "portb", "pin3", "indicator"]
+  },
+  {
+    "pin": "PB4",
+    "functions": ["GPIO_OUTPUT"],
+    "aliases": ["LED4"],
+    "category": "LED",
+    "description": "LED4 output pin on port B",
+    "search_tags": ["pb4", "led4", "led", "light", "output", "portb", "pin4", "indicator"]
+  },
+  {
+    "pin": "PB5",
+    "functions": ["GPIO_OUTPUT"],
+    "aliases": ["LED5"],
+    "category": "LED",
+    "description": "LED5 output pin on port B",
+    "search_tags": ["pb5", "led5", "led", "light", "output", "portb", "pin5", "indicator"]
+  },
+  {
+    "pin": "PB6",
+    "functions": ["GPIO_OUTPUT"],
+    "aliases": ["LED6"],
+    "category": "LED",
+    "description": "LED6 output pin on port B",
+    "search_tags": ["pb6", "led6", "led", "light", "output", "portb", "pin6", "indicator"]
+  },
+  {
+    "pin": "PB7",
+    "functions": ["GPIO_OUTPUT"],
+    "aliases": ["LED7"],
+    "category": "LED",
+    "description": "LED7 output pin on port B",
+    "search_tags": ["pb7", "led7", "led", "light", "output", "portb", "pin7", "indicator"]
+  },
+  {
+    "pin": "PA0",
+    "functions": ["GPIO_INPUT"],
+    "aliases": ["SW0"],
+    "category": "Button",
+    "description": "Button SW0 input on port A",
+    "search_tags": ["pa0", "sw0", "button", "switch", "input", "porta", "pin0", "press"]
+  },
+  {
+    "pin": "PA1",
+    "functions": ["GPIO_INPUT"],
+    "aliases": ["SW1"],
+    "category": "Button",
+    "description": "Button SW1 input on port A",
+    "search_tags": ["pa1", "sw1", "button", "switch", "input", "porta", "pin1", "press"]
+  },
+  {
+    "pin": "PA2",
+    "functions": ["GPIO_INPUT"],
+    "aliases": ["SW2"],
+    "category": "Button",
+    "description": "Button SW2 input on port A",
+    "search_tags": ["pa2", "sw2", "button", "switch", "input", "porta", "pin2", "press"]
+  },
+  {
+    "pin": "PA3",
+    "functions": ["Reset_State", "ADC_IN3", "COMP2_INP", "TIM15_CH2", "TIM2_CH4", "TSC_G1_IO4", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI3", "USART2_RX"],
+    "aliases": ["SW3"],
+    "category": "Button",
+    "description": "Button SW3 input with ADC and timer capabilities",
+    "search_tags": ["pa3", "sw3", "button", "switch", "input", "porta", "pin3", "press", "adc", "adc_in3", "analog", "sensor"]
+  },
+  {
+    "pin": "PA4",
+    "functions": ["Reset_State", "ADC_IN4", "COMP2_INM", "COMP1_INM", "DAC1_OUT1", "I2S1_WS", "SPI1_NSS", "TIM14_CH1", "TSC_G2_IO1", "USART2_CK", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI4"],
+    "aliases": [],
+    "category": "general",
+    "description": "Multi-function pin with DAC, ADC, SPI capabilities",
+    "search_tags": ["pa4", "porta", "pin4", "dac", "dac1_out1", "adc", "adc_in4", "spi", "analog", "timer"]
+  },
+  {
+    "pin": "PA5",
+    "functions": ["Reset_State", "ADC_IN5", "CEC", "COMP2_INM", "COMP1_INM", "I2S1_CK", "SPI1_SCK", "TIM2_CH1", "TIM2_ETR", "TSC_G2_IO2", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI5"],
+    "aliases": [],
+    "category": "general",
+    "description": "Multi-function pin with ADC, SPI, timer capabilities",
+    "search_tags": ["pa5", "porta", "pin5", "adc", "adc_in5", "spi", "spi_sck", "analog", "timer", "tim2"]
+  },
+  {
+    "pin": "PA6",
+    "functions": ["Reset_State", "ADC_IN6", "COMP1_OUT", "I2S1_MCK", "SPI1_MISO", "TIM16_CH1", "TIM1_BKIN", "TIM3_CH1", "TSC_G2_IO3", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "EVENTOUT", "GPIO_EXTI6"],
+    "aliases": [],
+    "category": "general",
+    "description": "Multi-function pin with ADC, SPI, PWM capabilities",
+    "search_tags": ["pa6", "porta", "pin6", "adc", "adc_in6", "spi", "spi_miso", "analog", "timer", "tim3", "pwm"]
+  },
+  {
+    "pin": "PA7",
+    "functions": ["Reset_State", "ADC_IN7", "COMP2_OUT", "I2S1_SD", "SPI1_MOSI", "TIM14_CH1", "TIM17_CH1", "TIM3_CH2", "TSC_G2_IO4", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "EVENTOUT", "GPIO_EXTI7"],
+    "aliases": [],
+    "category": "general",
+    "description": "Multi-function pin with ADC, SPI, PWM capabilities",
+    "search_tags": ["pa7", "porta", "pin7", "adc", "adc_in7", "spi", "spi_mosi", "analog", "timer", "tim3", "pwm"]
+  },
+  {
+    "pin": "PA8",
+    "functions": ["Reset_State", "RCC_MCO", "TIM1_CH1", "USART1_CK", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "EVENTOUT", "GPIO_EXTI8"],
+    "aliases": [],
+    "category": "general",
+    "description": "Pin with timer and UART capabilities",
+    "search_tags": ["pa8", "porta", "pin8", "timer", "tim1", "uart", "usart", "pwm"]
+  },
+  {
+    "pin": "PA9",
+    "functions": ["Reset_State", "DAC1_EXTI9", "TIM15_BKIN", "TIM1_CH2", "TSC_G4_IO1", "USART1_TX", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI9"],
+    "aliases": [],
+    "category": "general",
+    "description": "Pin with UART TX and timer capabilities",
+    "search_tags": ["pa9", "porta", "pin9", "uart", "usart", "tx", "transmit", "timer", "tim1"]
+  },
+  {
+    "pin": "PA10",
+    "functions": ["Reset_State", "TIM17_BKIN", "TIM1_CH3", "TSC_G4_IO2", "USART1_RX", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI10"],
+    "aliases": [],
+    "category": "general",
+    "description": "Pin with UART RX and timer capabilities",
+    "search_tags": ["pa10", "porta", "pin10", "uart", "usart", "rx", "receive", "timer", "tim1"]
+  },
+  {
+    "pin": "PA11",
+    "functions": ["Reset_State", "COMP1_OUT", "TIM1_CH4", "TSC_G4_IO3", "USART1_CTS", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "EVENTOUT", "GPIO_EXTI11"],
+    "aliases": [],
+    "category": "general",
+    "description": "Pin with UART and timer capabilities",
+    "search_tags": ["pa11", "porta", "pin11", "uart", "usart", "timer", "tim1"]
+  },
+  {
+    "pin": "PA12",
+    "functions": ["Reset_State", "COMP2_OUT", "TIM1_ETR", "TSC_G4_IO4", "USART1_DE", "USART1_RTS", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "EVENTOUT", "GPIO_EXTI12"],
+    "aliases": [],
+    "category": "general",
+    "description": "Pin with UART and timer capabilities",
+    "search_tags": ["pa12", "porta", "pin12", "uart", "usart", "timer", "tim1"]
+  },
+  {
+    "pin": "PA13",
+    "functions": ["Reset_State", "IR_OUT", "SYS_SWDIO", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI13"],
+    "aliases": [],
+    "category": "general",
+    "description": "Debug pin SWDIO",
+    "search_tags": ["pa13", "porta", "pin13", "swdio", "debug", "swd"]
+  },
+  {
+    "pin": "PA14",
+    "functions": ["Reset_State", "SYS_SWCLK", "USART2_TX", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI14"],
+    "aliases": [],
+    "category": "general",
+    "description": "Debug pin SWCLK with UART TX",
+    "search_tags": ["pa14", "porta", "pin14", "swclk", "debug", "swd", "uart", "tx"]
+  },
+  {
+    "pin": "PA15",
+    "functions": ["Reset_State", "I2S1_WS", "SPI1_NSS", "TIM2_CH1", "TIM2_ETR", "USART2_RX", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "EVENTOUT", "GPIO_EXTI15"],
+    "aliases": [],
+    "category": "general",
+    "description": "Pin with SPI, UART, timer capabilities",
+    "search_tags": ["pa15", "porta", "pin15", "spi", "uart", "rx", "timer", "tim2"]
+  },
+  {
+    "pin": "PB8",
+    "functions": ["GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "EVENTOUT", "GPIO_EXTI8", "TIM16_CH1", "I2C1_SCL", "CEC", "Reset_State"],
+    "aliases": [],
+    "category": "general",
+    "description": "Pin with I2C and timer capabilities",
+    "search_tags": ["pb8", "portb", "pin8", "i2c", "scl", "timer", "tim16"]
+  },
+  {
+    "pin": "PB9",
+    "functions": ["Reset_State", "DAC1_EXTI9", "I2C1_SDA", "IR_OUT", "TIM17_CH1", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "EVENTOUT", "GPIO_EXTI9"],
+    "aliases": [],
+    "category": "general",
+    "description": "Pin with I2C and timer capabilities",
+    "search_tags": ["pb9", "portb", "pin9", "i2c", "sda", "timer", "tim17"]
+  },
+  {
+    "pin": "PB10",
+    "functions": ["GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "EVENTOUT", "GPIO_EXTI10", "TSC_SYNC", "CEC", "Reset_State"],
+    "aliases": [],
+    "category": "general",
+    "description": "General purpose I/O pin",
+    "search_tags": ["pb10", "portb", "pin10", "gpio"]
+  },
+  {
+    "pin": "PB11",
+    "functions": ["GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "EVENTOUT", "GPIO_EXTI11", "TSC_G6_IO1", "TIM2_CH4", "Reset_State"],
+    "aliases": [],
+    "category": "general",
+    "description": "Pin with timer capabilities",
+    "search_tags": ["pb11", "portb", "pin11", "timer", "tim2"]
+  },
+  {
+    "pin": "PB12",
+    "functions": ["GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "EVENTOUT", "GPIO_EXTI12", "TSC_G6_IO2", "TIM1_BKIN", "Reset_State"],
+    "aliases": [],
+    "category": "general",
+    "description": "Pin with timer capabilities",
+    "search_tags": ["pb12", "portb", "pin12", "timer", "tim1"]
+  },
+  {
+    "pin": "PB13",
+    "functions": ["GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI13", "TSC_G6_IO3", "TIM1_CH1N", "Reset_State"],
+    "aliases": [],
+    "category": "general",
+    "description": "Pin with timer PWM capabilities",
+    "search_tags": ["pb13", "portb", "pin13", "timer", "tim1", "pwm"]
+  },
+  {
+    "pin": "PB14",
+    "functions": ["GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI14", "TSC_G6_IO4", "TIM1_CH2N", "Reset_State"],
+    "aliases": [],
+    "category": "general",
+    "description": "Pin with timer PWM capabilities",
+    "search_tags": ["pb14", "portb", "pin14", "timer", "tim1", "pwm"]
+  },
+  {
+    "pin": "PB15",
+    "functions": ["GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI15", "TIM1_CH3N", "Reset_State", "RTC_REFIN", "TIM15_CH1N", "TIM15_CH2"],
+    "aliases": [],
+    "category": "general",
+    "description": "Pin with timer PWM capabilities",
+    "search_tags": ["pb15", "portb", "pin15", "timer", "tim1", "tim15", "pwm"]
+  },
+  {
+    "pin": "PC13",
+    "functions": ["Reset_State", "RTC_OUT_ALARM", "RTC_OUT_CALIB", "RTC_TAMP1", "RTC_TS", "SYS_WKUP2", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI13"],
+    "aliases": [],
+    "category": "general",
+    "description": "Pin with RTC capabilities",
+    "search_tags": ["pc13", "portc", "pin13", "rtc", "wakeup"]
+  },
+  {
+    "pin": "PC14",
+    "functions": ["Reset_State", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI14", "RCC_OSC32_IN"],
+    "aliases": [],
+    "category": "general",
+    "description": "Oscillator input pin",
+    "search_tags": ["pc14", "portc", "pin14", "osc", "oscillator", "clock"]
+  },
+  {
+    "pin": "PC15",
+    "functions": ["Reset_State", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI15", "RCC_OSC32_OUT"],
+    "aliases": [],
+    "category": "general",
+    "description": "Oscillator output pin",
+    "search_tags": ["pc15", "portc", "pin15", "osc", "oscillator", "clock"]
+  },
+  {
+    "pin": "PF0-OSC_IN",
+    "functions": ["Reset_State", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI0", "RCC_OSC_IN"],
+    "aliases": [],
+    "category": "general",
+    "description": "External oscillator input",
+    "search_tags": ["pf0", "portf", "pin0", "osc", "oscillator", "clock"]
+  },
+  {
+    "pin": "PF1-OSC_OUT",
+    "functions": ["Reset_State", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI1", "RCC_OSC_OUT"],
+    "aliases": [],
+    "category": "general",
+    "description": "External oscillator output",
+    "search_tags": ["pf1", "portf", "pin1", "osc", "oscillator", "clock"]
+  },
+  {
+    "pin": "PF6",
+    "functions": ["Reset_State", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI6"],
+    "aliases": [],
+    "category": "general",
+    "description": "General purpose I/O pin",
+    "search_tags": ["pf6", "portf", "pin6", "gpio"]
+  },
+  {
+    "pin": "PF7",
+    "functions": ["Reset_State", "GPIO_INPUT", "GPIO_OUTPUT", "GPIO_ANALOG", "GPIO_EXTI7"],
+    "aliases": [],
+    "category": "general",
+    "description": "General purpose I/O pin",
+    "search_tags": ["pf7", "portf", "pin7", "gpio"]
+  }
+]
