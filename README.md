@@ -652,7 +652,7 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE) file for
 ## 🙏 Acknowledgments
 
 **Author:** Maisha Magavha (MGVMAI001)  
-**Supervisor:** Simon Winberg  
+**Supervisor:** Associate Professor Simon Winberg  
 **Institution:** University of Cape Town, Electrical Engineering Department  
 **Course:** EEE4022F/S - Final Year Project (2025)
 
@@ -661,6 +661,7 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE) file for
 - **STMicroelectronics** for STM32 HAL libraries and documentation
 - **ARM** for CMSIS and GNU toolchain
 - **Open-source contributors** to ChromaDB, PyQt6, and st-link tools
+- **Jina AI** for Jina embeddings v2 API access
 
 ### Research Context
 This project was developed as part of graduate-level embedded systems research investigating AI-assisted code generation for microcontrollers. The work demonstrates that domain-specific context enhancement significantly improves AI performance in embedded programming tasks.
@@ -687,9 +688,10 @@ Final Year Project Report, University of Cape Town.
 - [STM32F0 HAL Documentation](https://www.st.com/resource/en/user_manual/um1785-description-of-stm32f0-hal-and-lowlayer-drivers-stmicroelectronics.pdf)
 - [Anthropic API Docs](https://docs.anthropic.com/)
 - [ARM GCC Toolchain Guide](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain)
+- [Jina Embedding API](https://jina.ai/embeddings/)
 
 ### Contact
-- **Email:** MGVMAI001@myuct.ac.za
+- **Email:** MGVMAI001@myuct.ac.za; magzmaisha@gmail.com
 - **GitHub Issues:** [Report bugs or request features](https://github.com/yourusername/ai-stm32-interface/issues)
 
 ---
