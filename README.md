@@ -269,8 +269,8 @@ sudo usermod -a -G plugdev $USER
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/ai-stm32-interface.git
-cd ai-stm32-interface
+git clone https://github.com/MaishaMagavha/ChatAI_MakeMySTMdo-some-prompt-AI-Assisted-STM32-Programming-Interface
+cd ChatAI_MakeMySTMdo-some-prompt-AI-Assisted-STM32-Programming-Interface
 
 # Create virtual environment
 python3 -m venv venv
@@ -373,8 +373,8 @@ choco install stlink
 
 ```cmd
 # Open Command Prompt or PowerShell
-git clone https://github.com/yourusername/ai-stm32-interface.git
-cd ai-stm32-interface
+git clone [https://github.com/MaishaMagavha/ChatAI_MakeMySTMdo-some-prompt-AI-Assisted-STM32-Programming-Interface]
+cd ChatAI_MakeMySTMdo-some-prompt-AI-Assisted-STM32-Programming-Interface
 
 # Create virtual environment
 python -m venv venv
