@@ -1,0 +1,29 @@
+
+# Virtual environments (NEVER commit these!)
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE
+.vscode/
+.idea/
+
+# Build artifacts
+*.bin
+*.elf
+*.o
+*.map
+
+# Databases
+*.db
+*.sqlite
+.chroma/
+chroma_db/
