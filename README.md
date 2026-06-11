@@ -7,7 +7,7 @@
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![STM32](https://img.shields.io/badge/STM32-F051C6-blue.svg)](https://www.st.com/en/microcontrollers-microprocessors/stm32f051c6.html)
 
-## 📋 Table of Contents
+## Table of Contents
 - [Project Overview](#project-overview)
 - [Key Features](#key-features)
 - [System Architecture](#system-architecture)
@@ -27,7 +27,7 @@
 
 ---
 
-## 🎯 Project Overview
+## Project Overview
 
 This project addresses a critical barrier in embedded systems development: **the steep learning curve for STM32 microcontroller programming**. Researchers, students, and engineers often spend hours consulting datasheets, debugging peripheral initialization sequences, and resolving compilation errors—time that could be better spent on their primary research objectives.
 
@@ -50,26 +50,26 @@ These domain-specific requirements create substantial friction for novice develo
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-### 🤖 AI-Powered Code Generation
+### AI-Powered Code Generation
 - Integrates **Claude-3.5-Sonnet** for natural language to C code translation
 - Context-aware prompt engineering with hardware constraint validation
 - Automatic error detection and iterative correction
 
-### 🔧 Context Enhancement Engine
+### Context Enhancement Engine
 - **Vector database (ChromaDB)** storing STM32F051C6 specifications
 - **Hardware constraint validation** (pin availability, peripheral conflicts)
 - **Retrieval-Augmented Generation (RAG)** with reusable code examples
 - Prevents common errors: pin conflicts, missing clock enables, protocol mismatches
 
-### 🛠️ Automated Toolchain Integration
+### Automated Toolchain Integration
 - **GCC ARM toolchain** for compilation
 - **Make-based build system** for reproducible builds
 - **ST-Link flashing** directly to hardware
 - Automatic error parsing and recovery loops
 
-### 💻 User-Friendly Interface
+### User-Friendly Interface
 - **PyQt6 desktop application** with conversational chat interface
 - Real-time build logs and code editor
 - Project management with saved conversations
@@ -77,7 +77,7 @@ These domain-specific requirements create substantial friction for novice develo
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 The system consists of four modular subsystems:
 
@@ -134,7 +134,7 @@ The system consists of four modular subsystems:
 
 ---
 
-## ⚙️ How It Works
+## How It Works
 
 ### Workflow Overview
 
@@ -172,17 +172,17 @@ System: [Context Enhancement]
 - Retrieves PWM example from database
 
 AI Output:
-✓ Configures TIM3 at 8MHz with prescaler for 1kHz
-✓ Sets PA6 as alternate function (AF1)
-✓ Initializes PWM with 50% duty cycle
-✓ Enables GPIOA and TIM3 clocks
+Configures TIM3 at 8MHz with prescaler for 1kHz
+Sets PA6 as alternate function (AF1)
+Initializes PWM with 50% duty cycle
+Enables GPIOA and TIM3 clocks
 
 Result: 100% compilation success, 1.02kHz measured on oscilloscope
 ```
 
 ---
 
-## 📦 Prerequisites
+## Prerequisites
 
 ### Hardware
 - **STM32F051C6 Development Board** (or compatible STM32F0 series)
@@ -209,7 +209,7 @@ Result: 100% compilation success, 1.02kHz measured on oscilloscope
 
 ---
 
-## 🚀 Installation
+## Installation
 
 ### WSL/Linux Setup
 
@@ -403,7 +403,7 @@ python UI.py
 
 ---
 
-## 🔌 Hardware Requirements
+## Hardware Requirements
 
 ### Minimum Setup
 - **STM32F051C6 Development Board**
@@ -426,7 +426,7 @@ The system supports:
 
 ---
 
-## 📖 Usage
+## Usage
 
 ### Starting the Application
 
@@ -508,7 +508,7 @@ If the first attempt has errors:
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ai-stm32-interface/
@@ -551,7 +551,7 @@ ai-stm32-interface/
 
 ---
 
-## 📊 Performance Metrics
+## Performance Metrics
 
 ### Compilation Success Rates
 | Category | Without Context Enhancement | With Context Enhancement |
@@ -567,16 +567,16 @@ ai-stm32-interface/
 - Error recovery loops: **0-2 iterations** per project
 
 ### Test Coverage
-✅ GPIO (LED control, button input)  
-✅ ADC (single-channel, multi-channel)  
-✅ PWM (TIM3, configurable duty cycle)  
-✅ UART (transmit, receive)  
-✅ I2C (RTC interfacing)  
-✅ Timers (interrupts, delays)
+- GPIO (LED control, button input)  
+- ADC (single-channel, multi-channel)  
+- PWM (TIM3, configurable duty cycle)  
+- UART (transmit, receive)  
+- I2C (RTC interfacing)  
+- Timers (interrupts, delays)
 
 ---
 
-## ⚠️ Limitations
+## Limitations
 
 ### Current Constraints
 1. **Single STM32 Family:** Optimized for STM32F051C6 (F0 series)
@@ -602,7 +602,7 @@ ai-stm32-interface/
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Areas for improvement:
 
@@ -643,13 +643,13 @@ git push origin feature/your-feature-name
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see [LICENSE](LICENSE) file for details.
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 **Author:** Maisha Magavha (MGVMAI001)  
 **Supervisor:** Associate Professor Simon Winberg  
@@ -675,7 +675,7 @@ Final Year Project Report, University of Cape Town.
 
 ---
 
-## 📞 Support
+## Support
 
 ### Troubleshooting
 - **Build Errors:** Check `make clean` then rebuild
@@ -696,7 +696,7 @@ Final Year Project Report, University of Cape Town.
 
 ---
 
-**⭐ If this project helps your research or learning, please consider starring the repository!**
+**If this project helps your research or learning, please consider starring the repository!**
 
 ---
 
